@@ -63,6 +63,16 @@ def test_grace_zero_commits(tmp_path):
     row = stat_row(stats, "Grace Wong")
     assert row[5] == "0", "Grace commits nothing in the corpus (commit/deliver gap)"
 
+def test_mask_removes_lowercase_quoted_names(tmp_path):
+    # found in the real output: "grace's corrected names", "kevin's script" —
+    # quoted lowercase first names survived the old case-sensitive mask
+    out = tmp_path / "masked"
+    msgs, _ = ingest(out, extra=["--mask"])
+    blob = json.dumps(msgs)
+    assert "grace's" not in blob and "kevin's" not in blob
+    assert "P3's corrected names" in blob  # replaced with the masked id, readable
+
+
 def test_mask_removes_all_eight_names(tmp_path):
     msgs, stats = ingest(tmp_path / "masked", extra=["--mask"])
     real = ["Priya Sharma", "Raj Menon", "Kevin Chong", "Deepak Rao",

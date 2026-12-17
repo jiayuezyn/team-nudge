@@ -56,7 +56,9 @@ def mask_text(text, names):
             if len(tok) >= 3:
                 token_alias[tok] = alias
     for tok in sorted(token_alias, key=len, reverse=True):
-        text = re.sub(r"\b" + re.escape(tok) + r"\b", token_alias[tok], text)
+        # case-insensitive: people write names lowercase in casual text
+        # ("grace's corrected names", "kevin's script") — found in the scenario output
+        text = re.sub(r"\b" + re.escape(tok) + r"\b", token_alias[tok], text, flags=re.IGNORECASE)
     return text
 
 
