@@ -23,7 +23,7 @@ from pathlib import Path
 
 WA_ANDROID = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2,4}),? (\d{1,2}):(\d{2})(?:\s?([AaPp][Mm]))? - ([^:]+): (.*)$")
 WA_IOS = re.compile(r"^\[(\d{1,2})/(\d{1,2})/(\d{2,4}),? (\d{1,2}):(\d{2})(?::\d{2})?\s?([AaPp][Mm])?\] ([^:]+): (.*)$")
-COMMIT = re.compile(r"\b(will do|i'?ll|i will|on it|noted|ok noted|can do|let me|boleh|nanti saya|akan)\b", re.I)
+COMMIT = re.compile(r"\b(will do|i'?ll|i will|noted|ok noted|can do|let me|boleh|nanti saya|akan)\b|^on it\b", re.I)  # "on it" only when it opens the message — "energy on it!" is not a commitment
 DELIVER = re.compile(r"\b(done|sent|completed|uploaded|submitted|fixed|shared|published|siap|dah hantar|dah buat)\b", re.I)
 QUESTION = re.compile(r"\?\s*$|\b(how|why|what|which|can you|boleh tak|macam mana)\b", re.I)
 SYSTEM = re.compile(r"(Messages and calls are end-to-end encrypted|<Media omitted>|This message was deleted|joined using this group|added|left)$", re.I)
@@ -42,6 +42,22 @@ def wa_time(d, m, y, hh, mm, ampm, mdy):
         if ampm == "am" and hh == 12:
             hh = 0
     return datetime(y, m, d, hh, mm)
+
+
+def mask_text(text, names):
+    """Mask full names AND bare first-name mentions — people quote each other by
+    first name constantly, and quoted names must not survive --mask (found by
+    the 4-week scenario corpus)."""
+    for real, alias in sorted(names.items(), key=lambda kv: -len(kv[0])):
+        text = text.replace(real, alias)
+    token_alias = {}
+    for real, alias in names.items():
+        for tok in real.split():
+            if len(tok) >= 3:
+                token_alias[tok] = alias
+    for tok in sorted(token_alias, key=len, reverse=True):
+        text = re.sub(r"\b" + re.escape(tok) + r"\b", token_alias[tok], text)
+    return text
 
 
 def read_whatsapp(path, mdy):
@@ -155,17 +171,22 @@ def main(argv):
     msgs, docs, skipped = [], [], []
     for a in args:
         p = Path(a).expanduser()
+        slack_users = {}
         if p.is_dir():
-            if any(p.rglob("users.json")) or any(p.glob("*/*.json")):
-                msgs += read_slack_dir(p)
-                continue
             files = [f for f in p.rglob("*") if f.is_file()]
+            # per-file routing (a mixed folder can hold Slack JSON AND WhatsApp txt
+            # AND docs — found by the 4-week scenario corpus)
+            uf = next((f for f in files if f.name == "users.json"), None)
+            if uf:
+                for u in json.loads(uf.read_text()):
+                    slack_users[u["id"]] = u.get("real_name") or u.get("profile", {}).get("real_name") or u.get("name")
+                files = [f for f in files if f != uf]
         else:
             files = [p]
         for f in files:
             ext = f.suffix.lower()
             if ext == ".json":
-                msgs += read_slack_list(f, {}, f.stem)
+                msgs += read_slack_list(f, slack_users, f.parent.name)
             elif ext == ".csv":
                 r = read_csv_chat(f)
                 (msgs.extend(r) if r is not None else skipped.append(f.name))
@@ -186,6 +207,7 @@ def main(argv):
     people = sorted({m["person"] for m in msgs})
     names = {p: (f"P{i + 1}" if mask else p) for i, p in enumerate(people)}
     if mask:
+        pass
         (out / "mask-map.json").write_text(json.dumps(names, indent=2, ensure_ascii=False))
 
     msgs.sort(key=lambda m: m["ts"])
@@ -193,15 +215,13 @@ def main(argv):
         for m in msgs:
             text = m["text"]
             if mask:
-                for real, alias in names.items():
-                    text = text.replace(real, alias)
+                text = mask_text(text, names)
             fh.write(json.dumps({"ts": m["ts"].isoformat(timespec="minutes"), "person": names[m["person"]],
                                  "channel": m["channel"], "text": text, "source": m["source"]}, ensure_ascii=False) + "\n")
     for f, t in docs:
         t = t or ""
         if mask:
-            for real, alias in names.items():
-                t = t.replace(real, alias)
+            t = mask_text(t, names)
         (out / "docs" / (f.stem + ".txt")).write_text(t, encoding="utf-8")
 
     # Per-person work patterns. Reply speed = minutes from someone else's message in the same channel

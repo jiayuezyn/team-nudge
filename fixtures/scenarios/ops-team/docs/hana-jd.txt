@@ -1,0 +1,5 @@
+SENIOR DATA ENGINEER — JOB DESCRIPTION (fictional)
+Role: own data pipelines end-to-end, including mapping tables, reconciliation
+jobs and go-live checklists. Expected to escalate blockers within 24 hours.
+Expected to hand off patch work rather than absorbing it. Annual leave is
+protected; on-call rotations are shared across engineers.

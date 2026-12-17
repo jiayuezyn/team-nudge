@@ -1,0 +1,10 @@
+OPS TEAM SOP (v3, 2026-08)
+1. Daily updates: every member posts a daily update in the official tracker by 10:00.
+2. Coordinator (Sue Ann Lee): compiles the weekly client update. Owner: compile only; content owners confirm their numbers.
+3. Engineer (Hana Yusof): owns data pipelines, mapping tables and go-live checklists. Escalation point for data discrepancies.
+4. Analyst (Deepak Rao): owns governance documentation and process charters.
+5. Innovation (Kevin Chong): may run experiments in a sandbox; production changes require sign-off from Hana.
+6. Finance ops (Ahmad Zulkifli): owns form submissions and daily ops entries.
+7. Verification (Grace Wong): spot-checks deliverables. Verification is sampling, not full rework.
+8. Engagement lead (Raj Menon): client-facing status reporting; receives escalations.
+9. PM (Priya Sharma): owns scope and priorities. Approves scope changes in writing.
