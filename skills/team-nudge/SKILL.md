@@ -61,8 +61,17 @@ One message per person, in the language and tone they use in the chats:
 
 Add the autonomy line that matches their level (e.g. level 3: "Do it and tell me after"). For a missed deadline: one nudge, then a one-line, factual note to the manager — never cover silently.
 
-### 7. Report
-Write `report.md` in the run folder: one-paragraph summary, the profile table, the assignment table, the drafts, and a "Data limits" line (date range, channels covered, what is missing). In chat, show the assignment table and drafts only.
+### 7. Analyse + report
+```bash
+python3 scripts/analyze.py <run-dir>/messages.jsonl --stats <run-dir>/stats.md --docs <run-dir>/docs --out <run-dir>
+```
+Produces the relationship-node graph (`graph.md`, mermaid), the pushback table
+(**valid** — reason cited, act on it · **noise** — sarcasm, friction not verdict ·
+**validation loops** — a process gap, fix the template), **overload flags with the
+JD gap quoted** from the docs, a **who-can-help matrix** ranked by proven
+follow-through, and **auto-nudge drafts** (Task / Output / By / Done means / Where).
+Then write `report.md` additions: assignment table, drafts, and a "Data limits" line.
+In chat: graph, pushback table, assignments and drafts only.
 
 ## Mode B — process and skills report
 
