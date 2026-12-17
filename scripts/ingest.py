@@ -18,8 +18,12 @@ Outputs in DIR:
 """
 import csv, json, os, re, shutil, statistics, subprocess, sys, zipfile
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+# Slack unix ts → wall-clock hour: pinned to MYT (+8) so after-hours % is
+# deterministic on every machine (the corpus WA text hours are already local).
+MYT = timezone(timedelta(hours=8))
 
 WA_ANDROID = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2,4}),? (\d{1,2}):(\d{2})(?:\s?([AaPp][Mm]))? - ([^:]+): (.*)$")
 WA_IOS = re.compile(r"^\[(\d{1,2})/(\d{1,2})/(\d{2,4}),? (\d{1,2}):(\d{2})(?::\d{2})?\s?([AaPp][Mm])?\] ([^:]+): (.*)$")
@@ -106,7 +110,7 @@ def read_slack_list(f, users, channel):
         if not isinstance(m, dict) or "ts" not in m or m.get("subtype") in ("channel_join", "channel_leave", "bot_message"):
             continue
         who = m.get("user_profile", {}).get("real_name") or users.get(m.get("user")) or m.get("user_name") or m.get("user") or "?"
-        out.append({"ts": datetime.fromtimestamp(float(m["ts"])), "person": who, "channel": channel,
+        out.append({"ts": datetime.fromtimestamp(float(m["ts"]), MYT).replace(tzinfo=None), "person": who, "channel": channel,
                     "text": m.get("text", ""), "source": f.name})
     return out
 
