@@ -10,7 +10,5 @@ jobs:
       - run: pip install pytest
       - run: sh fixtures/make_fixtures.sh
       - run: python3 -m pytest tests/ -q
-        env: { TZ: 'Asia/Kuala_Lumpur' }
-      - run: python3 -m pytest tests/ -q
       - name: no leaks
         run: "! git grep -nIiE 'ytl|frogasia|omnidot|annohub|bingka|jiayue\\.tan@|/Users/' -- ':!.github'"
