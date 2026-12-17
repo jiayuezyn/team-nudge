@@ -9,6 +9,9 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install pytest
       - run: sh fixtures/make_fixtures.sh
+      - run: sh fixtures/scenarios/make_scenario_fixtures.sh
+      # after-hours % is computed in the machine's local TZ — pin it so CI matches local runs
       - run: python3 -m pytest tests/ -q
+        env: { TZ: "Asia/Kuala_Lumpur" }
       - name: no leaks
         run: "! git grep -nIiE 'ytl|frogasia|omnidot|annohub|bingka|jiayue\\.tan@|/Users/' -- ':!.github'"
