@@ -125,46 +125,59 @@ cat > "$D/ops-team/slack/users.json" <<'JSON'
   {"id": "U08", "real_name": "Hana Yusof"}
 ]
 JSON
-cat > "$D/ops-team/slack/vendor-migration/vendor-migration.json" <<'JSON'
-[
-  {"ts": "1764992400.000001", "user": "U02", "text": "Status, anyone? The client asked me what 'on track-ish' means. I had no answer. Because there is no answer."},
-  {"ts": "1764996000.000002", "user": "U03", "text": "Vendor-fuse is composable now. Also exploring swapping the normaliser for a rule-engine so it's configurable. Thinking of trying litellm for the matching confidence scores too."},
-  {"ts": "1764996100.000003", "user": "U08", "text": "the normaliser is stable and tested. please stop re-architecting it two days before go-live."},
-  {"ts": "1764996200.000004", "user": "U04", "text": "To synergise: the rule-engine proposal should go through the Governance Charter's tooling-intake lane. I can draft the intake form."},
-  {"ts": "1764996300.000005", "user": "U05", "text": "Should the intake form go by email or chat? 🙏 I don't want to double-send!"},
-  {"ts": "1764996400.000006", "user": "U01", "text": "Whatever is easiest for everyone! 😊"},
-  {"ts": "1765003200.000007", "user": "U06", "text": "Ok. I did my daily update. In airtable. As instructed."},
-  {"ts": "1765003300.000008", "user": "U02", "text": "Fantastic. A daily update about the forms he sent three days ago. Progress."},
-  {"ts": "1765010400.000009", "user": "U07", "text": "I compiled the verification matrix for all 40+ vendor records. It's 14 tabs. I think everyone should review it before go-live for completeness."},
-  {"ts": "1765010500.000010", "user": "U08", "text": "the dual-pipeline check already validates those rows automatically. reviewing 14 tabs manually before tomorrow will delay go-live."},
-  {"ts": "1765010600.000011", "user": "U07", "text": "Manual verification has caught things automation missed though. I'm just being thorough."},
-  {"ts": "1765010700.000012", "user": "U08", "text": "it's fine. I'll cross-check your 14 tabs tonight so go-live isn't blocked."},
-  {"ts": "1765017000.000013", "user": "U02", "text": "Of course she will. Again. I have stopped being surprised. It is inefficient to be surprised twice."},
-  {"ts": "1765020000.000014", "user": "U05", "text": "Priya 🙏 the client replied asking about the GST flags Kevin mentioned! Do I forward it to Hana? Or Kevin? Or both? And should I summarise it first? I've drafted a summary, can you check it before I forward? 🙏"},
-  {"ts": "1765020100.000015", "user": "U01", "text": "Forward to Hana! She knows it best 😊"},
-  {"ts": "1765020200.000016", "user": "U05", "text": "Forwarded! Also added a summary! Please check the summary is accurate Hana 🙏"},
-  {"ts": "1765027000.000017", "user": "U08", "text": "checked. summary is accurate. and I already had the GST mapping done yesterday. it was in the doc."},
-  {"ts": "1765027100.000018", "user": "U03", "text": "Great, so the procurement switch is validated end to end. Told you progress over perfection works."},
-  {"ts": "1765027200.000019", "user": "U08", "text": "the switch is validated because I built and tested the parallel pipeline while the switch was being decided. that's not progress-over-perfection, that's a safety net."},
-  {"ts": "1765027300.000020", "user": "U01", "text": "Both are right! Teamwork! 😊"},
-  {"ts": "1765030000.000021", "user": "U04", "text": "One more thing before go-live: I propose a formal Definition of Done for the Definition of Done. Meta, but the taxonomy needs it. Draft by tomorrow."},
-  {"ts": "1765030100.000022", "user": "U02", "text": "I am going to pretend I did not read that."},
-  {"ts": "1765030200.000023", "user": "U06", "text": "Ok. Where do I put my daily update."},
-  {"ts": "1765030300.000024", "user": "U04", "text": "Section 4.2, Ahmad. As per the charter."},
-  {"ts": "1765030400.000025", "user": "U06", "text": "Ok."},
-  {"ts": "1765035000.000026", "user": "U08", "text": "go-live checklist complete. 31 items verified. dual-pipeline green. airtable synced. docs updated. charter section 4.2 respected. everything is ready. everything is fine."},
-  {"ts": "1765035100.000027", "user": "U01", "text": "AMAZING Hana!! 🎉🎈 Confetti for everyone!!"},
-  {"ts": "1765035200.000028", "user": "U02", "text": "Confetti. For a migration that one person carried. Sure. Sprinkle away."},
-  {"ts": "1765044000.000029", "user": "U03", "text": "Post-go-live idea: let's try wiring vendor-fuse into a local LLM for auto-classification. I want to experiment with agent workflows here. High upside."},
-  {"ts": "1765044100.000030", "user": "U08", "text": "we just went live. can we stabilise first. one week. please."},
-  {"ts": "1765044200.000031", "user": "U01", "text": "Let's let Kevin explore! Stability can happen in parallel 😊"},
-  {"ts": "1765044300.000032", "user": "U08", "text": "sure."},
-  {"ts": "1765048000.000033", "user": "U05", "text": "Hana 🙏 the client asks for a go-live report! I drafted one, can you check the numbers? I don't want to send wrong numbers! I've also asked Grace to double-check my draft! 🙏"},
-  {"ts": "1765048100.000034", "user": "U07", "text": "I verified the draft. 2 of 14 numbers were rounded differently. Corrected. Also cross-checked against my 14-tab matrix. It is consistent."},
-  {"ts": "1765048200.000035", "user": "U08", "text": "numbers confirmed on my side too. sending in 5 mins."},
-  {"ts": "1765051000.000036", "user": "U02", "text": "Notice how the report needed three people to check five numbers. Efficient."}
+python3 - "$D" <<'PYEOF'
+import json, sys
+from datetime import datetime, timezone
+
+D = sys.argv[1]
+msgs = [
+  {"u": "U02", "text": "Status, anyone? The client asked me what 'on track-ish' means. I had no answer. Because there is no answer."},
+  {"u": "U03", "text": "Vendor-fuse is composable now. Also exploring swapping the normaliser for a rule-engine so it's configurable. Thinking of trying litellm for the matching confidence scores too."},
+  {"u": "U08", "text": "the normaliser is stable and tested. please stop re-architecting it two days before go-live."},
+  {"u": "U04", "text": "To synergise: the rule-engine proposal should go through the Governance Charter's tooling-intake lane. I can draft the intake form."},
+  {"u": "U05", "text": "Should the intake form go by email or chat? 🙏 I don't want to double-send!"},
+  {"u": "U01", "text": "Whatever is easiest for everyone! 😊"},
+  {"u": "U06", "text": "Ok. I did my daily update. In airtable. As instructed."},
+  {"u": "U02", "text": "Fantastic. A daily update about the forms he sent three days ago. Progress."},
+  {"u": "U07", "text": "I compiled the verification matrix for all 40+ vendor records. It's 14 tabs. I think everyone should review it before go-live for completeness."},
+  {"u": "U08", "text": "the dual-pipeline check already validates those rows automatically. reviewing 14 tabs manually before tomorrow will delay go-live."},
+  {"u": "U07", "text": "Manual verification has caught things automation missed though. I'm just being thorough."},
+  {"u": "U08", "text": "it's fine. I'll cross-check your 14 tabs tonight so go-live isn't blocked."},
+  {"u": "U02", "text": "Of course she will. Again. I have stopped being surprised. It is inefficient to be surprised twice."},
+  {"u": "U05", "text": "Priya 🙏 the client replied asking about the GST flags Kevin mentioned! Do I forward it to Hana? Or Kevin? Or both? And should I summarise it first? I've drafted a summary, can you check it before I forward? 🙏"},
+  {"u": "U01", "text": "Forward to Hana! She knows it best 😊"},
+  {"u": "U05", "text": "Forwarded! Also added a summary! Please check the summary is accurate Hana 🙏"},
+  {"u": "U08", "text": "checked. summary is accurate. and I already had the GST mapping done yesterday. it was in the doc."},
+  {"u": "U03", "text": "Great, so the procurement switch is validated end to end. Told you progress over perfection works."},
+  {"u": "U08", "text": "the switch is validated because I built and tested the parallel pipeline while the switch was being decided. that's not progress-over-perfection, that's a safety net."},
+  {"u": "U01", "text": "Both are right! Teamwork! 😊"},
+  {"u": "U04", "text": "One more thing before go-live: I propose a formal Definition of Done for the Definition of Done. Meta, but the taxonomy needs it. Draft by tomorrow."},
+  {"u": "U02", "text": "I am going to pretend I did not read that."},
+  {"u": "U06", "text": "Ok. Where do I put my daily update."},
+  {"u": "U04", "text": "Section 4.2, Ahmad. As per the charter."},
+  {"u": "U06", "text": "Ok."},
+  {"u": "U08", "text": "go-live checklist complete. 31 items verified. dual-pipeline green. airtable synced. docs updated. charter section 4.2 respected. everything is ready. everything is fine."},
+  {"u": "U01", "text": "AMAZING Hana!! 🎉🎈 Confetti for everyone!!"},
+  {"u": "U02", "text": "Confetti. For a migration that one person carried. Sure. Sprinkle away."},
+  {"u": "U03", "text": "Post-go-live idea: let's try wiring vendor-fuse into a local LLM for auto-classification. I want to experiment with agent workflows here. High upside."},
+  {"u": "U08", "text": "we just went live. can we stabilise first. one week. please."},
+  {"u": "U01", "text": "Let's let Kevin explore! Stability can happen in parallel 😊"},
+  {"u": "U08", "text": "sure."},
+  {"u": "U05", "text": "Hana 🙏 the client asks for a go-live report! I drafted one, can you check the numbers? I don't want to send wrong numbers! I've also asked Grace to double-check my draft! 🙏"},
+  {"u": "U07", "text": "I verified the draft. 2 of 14 numbers were rounded differently. Corrected. Also cross-checked against my 14-tab matrix. It is consistent."},
+  {"u": "U08", "text": "numbers confirmed on my side too. sending in 5 mins."},
+  {"u": "U02", "text": "Notice how the report needed three people to check five numbers. Efficient."}
 ]
-JSON
+t = datetime(2026, 10, 12, 1, 0, tzinfo=timezone.utc).timestamp()
+step = (datetime(2026, 10, 30, 1, 46, tzinfo=timezone.utc).timestamp() - t) / len(msgs)
+out = []
+for i, m in enumerate(msgs):
+    if i: t += step
+    out.append({"ts": f"{t:.6f}", "user": m["u"], "text": m["text"]})
+json.dump(out, open(f"{D}/ops-team/slack/vendor-migration/vendor-migration.json", "w"), indent=1)
+print("slack json written:", len(out))
+PYEOF
+
 
 # ── docs: fake SOP + JD ─────────────────────────────────────────────
 cat > "$D/ops-team/docs/ops-sop.txt" <<'TXT'
