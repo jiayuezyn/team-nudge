@@ -84,20 +84,6 @@ def read_whatsapp(path, mdy):
     return [r for r in out if not SYSTEM.search(r["text"].strip())]
 
 
-def read_slack_dir(root):
-    users = {}
-    uf = root / "users.json"
-    if uf.exists():
-        for u in json.loads(uf.read_text()):
-            users[u["id"]] = u.get("real_name") or u.get("profile", {}).get("real_name") or u.get("name")
-    out = []
-    for f in sorted(root.rglob("*.json")):
-        if f.name in ("users.json", "channels.json", "groups.json", "dms.json", "mpims.json", "integration_logs.json"):
-            continue
-        out += read_slack_list(f, users, f.parent.name)
-    return out
-
-
 def read_slack_list(f, users, channel):
     try:
         data = json.loads(f.read_text())
@@ -213,7 +199,6 @@ def main(argv):
     people = sorted({m["person"] for m in msgs})
     names = {p: (f"P{i + 1}" if mask else p) for i, p in enumerate(people)}
     if mask:
-        pass
         (out / "mask-map.json").write_text(json.dumps(names, indent=2, ensure_ascii=False))
 
     msgs.sort(key=lambda m: m["ts"])

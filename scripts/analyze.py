@@ -25,9 +25,6 @@ PUSHBACK = re.compile(r"\b(please stop|don't|do not|not going to|against|it brea
 REASON = re.compile(r"\b(because|since|missing|breaks|delay|re-validat|conflict|duplicate|casing|flags|format|drift|tests?|pipeline|deadline|go-live|documented|stabilise|stability|went live|parallel|automatically)", re.I)  # no trailing \b: "re-validat" must match "re-validating"
 SARCASM = re.compile(r"\b(sure|wonderful|great\.|fantastic|confetti|love it|funny how|of course|progress\.|efficient\.|sprinkle|bold strategy|amazing)\b", re.I)
 VALIDATION_ASK = re.compile(r"\b(can you check|please check|check (my|the) draft|can you confirm|don'?t want to send wrong|is it ok|should i (say|send|forward))\b", re.I)
-COMMIT = re.compile(r"\b(will do|i'?ll|i will|noted|can do|let me)\b", re.I)
-JARGON = re.compile(r"\b(synerg|holistic|governance|taxonomy|stewardship|interoperab|maturity|framework|operating model|institutional)\b", re.I)
-NEWTOOL = re.compile(r"\b(i propose|i found a better|let me spin up|new idea|i've been evaluating|switching the|v0\.\d is (pushed|live))\b", re.I)
 AFTER = lambda h: h >= 21 or h < 7  # after-hours heuristic
 MENTION = re.compile(r"\b([A-Z][a-z]{2,})\b")
 
@@ -101,13 +98,10 @@ def classify_pushback(msgs):
 def load_stats(stats_path):
     rows = {}
     for line in Path(stats_path).read_text().splitlines():
-        if not line.startswith("| ") or "Person |" in line or "Person -" in line or line.startswith("|--"):
-            cols = [c.strip() for c in line.strip("|").split("|")] if line.startswith("|") else []
-            if len(cols) == 10 and cols[0] in ("Person",):
-                continue
+        if not line.startswith("| ") or "Person" in line or line.startswith("|--"):
             continue
         cols = [c.strip() for c in line.strip("|").split("|")]
-        if len(cols) == 10 and cols[0] not in ("Person",):
+        if len(cols) == 10:
             rows[cols[0]] = {"msgs": int(cols[1]), "days": int(cols[2]), "reply": cols[4],
                              "commit": int(cols[5]) if cols[5].isdigit() else 0,
                              "deliver": int(cols[6]) if cols[6].isdigit() else 0,
@@ -129,7 +123,7 @@ def overload_flags(stats, msgs):
                           "asked_about": ask_count.get(person.split()[0], 0) + ask_count.get(person, 0)})
     return sorted(flags, key=lambda f: -f["after"]), ask_count
 
-def who_can_help(stats, overload, docs_text):
+def who_can_help(stats, overload):
     """Candidates = everyone not overloaded, ranked by (capacity, follow-through).
     Capacity = low msg volume + low after-hours; follow-through = deliver/commit."""
     overloaded = {f["person"] for f in overload}
@@ -166,7 +160,7 @@ def main(argv=None):
     nodes, edges = build_graph(msgs)
     valid, noise, loops = classify_pushback(msgs)
     overload, ask_count = overload_flags(stats, msgs)
-    helpers = who_can_help(stats, overload, docs_text)
+    helpers = who_can_help(stats, overload)
 
     # graph.md
     graph_lines = ["# Relationship graph (nodes = people, edges = interactions)",
