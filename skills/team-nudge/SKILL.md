@@ -98,6 +98,19 @@ What people said → Who is carrying a lot → Small process changes → Who wor
 In chat: one calm opening line, the 3 things to do this week, the assignment table and the
 messages. Offer the full report as a link, don't paste it.
 
+## Assigning from an owner list
+
+When the team has an approved owner list (area → owner → backup, signed off by a named person), never pick an owner yourself. Classify the request into an area if you can, then run:
+
+```bash
+python3 ~/.claude/skills/team-nudge/scripts/assign.py --owner-list <owner-list.json> --text "<the request>" [--area <area>] [--volunteer "<name>"] [--task "<title>" --record <asks.jsonl>]
+```
+
+- `assigned`: say who and why in one line ("Arun owns comms per the owner list Daniel approved"), then draft the ask in the Voice rules.
+- `needs_owner`: show the reason and the candidates to the user and let them decide. Never break the tie yourself.
+- Someone said "I'll take it": pass `--volunteer`. It is always accepted and recorded as volunteered.
+- No owner list yet: offer to draft one from the role docs and the chats (`examples/customer-day/owner-list.json` shows the shape). It only counts once a named person approves it.
+
 ## Mode B — process and skills report
 
 Use when the user asks "how does everyone actually work", "map the process", "what are their problems", "soft skills / hard skills", or wants a team review. Run steps 1–4 first, then:

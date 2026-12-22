@@ -1,0 +1,38 @@
+{
+ "approved_by": "Daniel Lim",
+ "approved_at": "2026-11-23",
+ "version": 1,
+ "note": "Drafted from the roles doc after Customer Day; Daniel replied 'ok'. Fictional.",
+ "areas": {
+  "contracts": {
+   "owner": "Jessica Ong",
+   "backup": "Nurul Izzah",
+   "keywords": ["venue", "vendor", "contract", "supplier", "quote", "goodie bag", "merchandise"]
+  },
+  "payments": {
+   "owner": "Nurul Izzah",
+   "backup": "Jessica Ong",
+   "keywords": ["payment", "deposit", "invoice", "budget", "reimburse"]
+  },
+  "comms": {
+   "owner": "Arun Kumar",
+   "backup": "Wei Jie Tan",
+   "keywords": ["poster", "social media", "email", "thank-you email", "photo album", "copy"]
+  },
+  "forms_av": {
+   "owner": "Wei Jie Tan",
+   "backup": "Arun Kumar",
+   "keywords": ["registration form", "form", "survey", "AV", "mic", "projector", "tech check"]
+  },
+  "guests": {
+   "owner": "Siti Aminah",
+   "backup": "Mei Ling Tan",
+   "keywords": ["guest list", "name tag", "registration desk", "RSVP"]
+  },
+  "logistics": {
+   "owner": "Farid Hassan",
+   "backup": "Siti Aminah",
+   "keywords": ["catering", "delivery", "logistics", "transport", "van"]
+  }
+ }
+}

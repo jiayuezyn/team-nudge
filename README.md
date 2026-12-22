@@ -66,7 +66,7 @@ Keep the export on your own machine. Add `--mask` to replace every name with P1,
 
 ## What's next
 
-[docs/AUTOMATION_DESIGN.md](docs/AUTOMATION_DESIGN.md) is a proposal, not built yet, for running the same skill automatically in Slack: it would assign tasks from an approved owner list, accept "I'll take it", remind people when their own "let me check" goes overdue, and hand approved asks to Jira. It would still ask a human before any decision about a person.
+[docs/AUTOMATION_DESIGN.md](docs/AUTOMATION_DESIGN.md) is a proposal for running the same skill automatically in Slack: it would assign tasks from an approved owner list, accept "I'll take it", remind people when their own "let me check" goes overdue, and hand approved asks to Jira. It would still ask a human before any decision about a person.
 
 ## How to use
 
@@ -88,6 +88,13 @@ python3 skills/team-nudge/scripts/analyze.py run/messages.jsonl --docs run/docs 
 ```
 
 `--me` keeps you out of the scoring: you're the one asking, not one of the people being read.
+
+Once the team has an approved owner list, `assign.py` picks the owner of a new request from it, and hands anything unclear back to you:
+
+```sh
+python3 skills/team-nudge/scripts/assign.py --owner-list examples/customer-day/owner-list.json --text "who's booking next year's venue?"
+# → assigned to Jessica Ong, rule owner-list:v1:contracts
+```
 
 **Tests** (all fixture people are made up):
 

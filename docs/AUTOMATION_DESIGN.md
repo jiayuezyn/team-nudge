@@ -1,6 +1,6 @@
 # Design: always-on team-nudge
 
-**Status:** proposal, not built. **Scope:** how team-nudge can run automatically in Slack for many companies and their outlets, assign tasks and follow up on its own, and hand work to Jira or other agents, without turning into a surveillance tool.
+**Status:** proposal. Built so far: `assign.py` (§3). Everything else is not built. **Scope:** how team-nudge can run automatically in Slack for many companies and their outlets, assign tasks and follow up on its own, and hand work to Jira or other agents, without turning into a surveillance tool.
 
 ## 1. The problem
 
@@ -35,7 +35,7 @@ The thinking stays in the skill. The data and the permissions live in a **platfo
 What the skill gains:
 
 - `SKILL.md`: an **"Automated mode"** section: when started by an event, follow the rules in §5 exactly, never improvise an assignment, and never post personal analysis in a channel.
-- `scripts/assign.py` (new): given a classified request and `owner-list.yml`, returns the owner, the backup and the rule that matched, or "no owner". The agent never picks an owner itself.
+- `scripts/assign.py` (**built**): given a request (free text, or an area the agent already classified) and `owner-list.json`, returns the owner, the backup and the rule that matched, or `needs_owner` with the reason. It auto-assigns only when exactly one area matches and the list is approved; two areas, no match, no owner or an unapproved list all go to a person. "I'll take it" is recorded as `volunteered`. `--record asks.jsonl` appends the ask. The agent never picks an owner itself. Example list: `examples/customer-day/owner-list.json`.
 - `scripts/promises.py` (new): records "let me check" promises and finds the ones whose date has passed, within working hours.
 - The existing `ingest.py` and `analyze.py` stay as they are: they power the lead's private digest.
 
@@ -56,9 +56,9 @@ flowchart LR
     WR["Write message<br/>(model, Voice rules)"]
   end
   subgraph DATA["Skill data folder"]
-    OL[("owner-list.yml")]
+    OL[("owner-list.json")]
     ST[("asks.jsonl<br/>append-only")]
-    SE[("settings.yml<br/>hours, admins")]
+    SE[("settings.json<br/>hours, admins")]
   end
   subgraph OUT["Connectors"]
     SP["Slack: reply in thread"]
@@ -124,26 +124,36 @@ Who connects what: a Slack workspace admin installs the bot (scopes `app_mention
 
 ## 7. State for a single team: three small files
 
-A single team can run without the platform, keeping state in the skill's data folder (default `~/.team-nudge/`). With the platform, the same three things become tables (§8): `owner-list.yml` → `owner_list_versions` + `owner_list_entries`, `settings.yml` → `outlets` + `role_grants`, `asks.jsonl` → `asks` + `ask_events`.
+A single team can run without the platform, keeping state in the skill's data folder (default `~/.team-nudge/`). With the platform, the same three things become tables (§8): `owner-list.json` → `owner_list_versions` + `owner_list_entries`, `settings.json` → `outlets` + `role_grants`, `asks.jsonl` → `asks` + `ask_events`.
 
-**`owner-list.yml`** — the authority
+**`owner-list.json`** — the authority
 
-```yaml
-approved_by: U02          # who signed it off
-approved_at: 2026-12-22
-areas:
-  comms:     { owner: U05, backup: U07, keywords: [email, poster, social, copy] }
-  contracts: { owner: U04, backup: U08, keywords: [venue, vendor, contract, quote] }
-  payments:  { owner: U08, backup: U04, keywords: [payment, deposit, invoice, budget] }
+```json
+{
+  "approved_by": "U02",
+  "approved_at": "2026-12-22",
+  "version": 3,
+  "areas": {
+    "comms":     {"owner": "U05", "backup": "U07", "keywords": ["email", "poster", "social media", "copy"]},
+    "contracts": {"owner": "U04", "backup": "U08", "keywords": ["venue", "vendor", "contract", "quote"]},
+    "payments":  {"owner": "U08", "backup": "U04", "keywords": ["payment", "deposit", "invoice", "budget"]}
+  }
+}
 ```
 
-**`settings.yml`** — who may change things, and when reminders may go out
+JSON, not YAML: the skill is standard-library Python only.
 
-```yaml
-admins: [U01]                     # the only people who can change the owner list
-working_hours: { days: [mon, tue, wed, thu, fri], start: "09:00", end: "18:00", tz: Asia/Kuala_Lumpur }
-watched_channels: [C123]
+**`settings.json`** — who may change things, and when reminders may go out
+
+```json
+{
+  "admins": ["U01"],
+  "working_hours": {"days": ["mon", "tue", "wed", "thu", "fri"], "start": "09:00", "end": "18:00", "tz": "Asia/Kuala_Lumpur"},
+  "watched_channels": ["C123"]
+}
 ```
+
+`admins` are the only people who can change the owner list.
 
 **`asks.jsonl`** — one line per change, append-only. Every task becomes an ask:
 
@@ -253,7 +263,7 @@ erDiagram
 
 ## 9. Changing the owner list
 
-Only admins can change the owner list (a tenant admin for any outlet, an outlet admin for their own; `role_grants` with the platform, `admins` in `settings.yml` without it), and every change is confirmed:
+Only admins can change the owner list (a tenant admin for any outlet, an outlet admin for their own; `role_grants` with the platform, `admins` in `settings.json` without it), and every change is confirmed:
 
 1. A named admin asks the bot, e.g. "@team-nudge make Jessica the owner of goodie bags".
 2. The bot checks the person against `admins`. Anyone else gets a polite "only Mei Ling can change the owner list — I've let them know you asked."
