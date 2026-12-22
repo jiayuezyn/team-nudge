@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SCEN = ROOT / "fixtures" / "scenarios"
 
 def ingest(tmp_path):
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "ingest.py"),
+    r = subprocess.run([sys.executable, str(ROOT / "skills" / "team-nudge" / "scripts" / "ingest.py"),
                         str(SCEN / "ops-team"), "--out", str(tmp_path / "in")],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
-    a = subprocess.run([sys.executable, str(ROOT / "scripts" / "analyze.py"),
+    a = subprocess.run([sys.executable, str(ROOT / "skills" / "team-nudge" / "scripts" / "analyze.py"),
                         str(tmp_path / "in" / "messages.jsonl"), "--stats", str(tmp_path / "in" / "stats.md"),
                         "--docs", str(tmp_path / "in" / "docs"), "--out", str(tmp_path / "out")],
                        capture_output=True, text=True)

@@ -83,7 +83,7 @@ For something overdue: one friendly follow-up. If it's still stuck, a one-line, 
 
 ### 7. Analyse + report
 ```bash
-python3 scripts/analyze.py <run-dir>/messages.jsonl --stats <run-dir>/stats.md --docs <run-dir>/docs --out <run-dir> --me "<user's name in the chats>"
+python3 ~/.claude/skills/team-nudge/scripts/analyze.py <run-dir>/messages.jsonl --stats <run-dir>/stats.md --docs <run-dir>/docs --out <run-dir> --me "<user's name in the chats>"
 ```
 Produces the relationship-node graph (`graph.md`, mermaid), the pushback table
 (**valid** — reason or constraint cited, act on it · **owner questions** — "I think that's

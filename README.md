@@ -79,8 +79,8 @@ Other agents: paste `skills/team-nudge/SKILL.md` into your agent's rules.
 Or run the two scripts yourself:
 
 ```sh
-python3 scripts/ingest.py <files or folders> --out run/          # add --mask to hide names
-python3 scripts/analyze.py run/messages.jsonl --docs run/docs --out run/ --me "Your Name"
+python3 skills/team-nudge/scripts/ingest.py <files or folders> --out run/          # add --mask to hide names
+python3 skills/team-nudge/scripts/analyze.py run/messages.jsonl --docs run/docs --out run/ --me "Your Name"
 ```
 
 `--me` keeps you out of the scoring: you're the one asking, not one of the people being read.

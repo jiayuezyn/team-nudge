@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "fixtures" / "scenarios" / "events-team"
 
 def run(tmp_path):
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "ingest.py"), str(CORPUS), "--out", str(tmp_path)],
+    r = subprocess.run([sys.executable, str(ROOT / "skills" / "team-nudge" / "scripts" / "ingest.py"), str(CORPUS), "--out", str(tmp_path)],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
-    a = subprocess.run([sys.executable, str(ROOT / "scripts" / "analyze.py"), str(tmp_path / "messages.jsonl"),
+    a = subprocess.run([sys.executable, str(ROOT / "skills" / "team-nudge" / "scripts" / "analyze.py"), str(tmp_path / "messages.jsonl"),
                         "--docs", str(tmp_path / "docs"), "--out", str(tmp_path), "--me", "Mei Ling Tan"],
                        capture_output=True, text=True)
     assert a.returncode == 0, a.stderr

@@ -4,7 +4,7 @@ import json, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INGEST = ROOT / "scripts" / "ingest.py"
+INGEST = ROOT / "skills" / "team-nudge" / "scripts" / "ingest.py"
 FIX = ROOT / "fixtures"
 
 def run(args, out):

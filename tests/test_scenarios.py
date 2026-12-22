@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCEN = ROOT / "fixtures" / "scenarios"
 
 def ingest(out, extra=()):
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "ingest.py"),
+    r = subprocess.run([sys.executable, str(ROOT / "skills" / "team-nudge" / "scripts" / "ingest.py"),
                         str(SCEN / "ops-team"), "--out", str(out), *extra],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
