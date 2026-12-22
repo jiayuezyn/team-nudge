@@ -66,7 +66,7 @@ Keep the export on your own machine. Add `--mask` to replace every name with P1,
 
 ## What's next
 
-[docs/AUTOMATION_DESIGN.md](docs/AUTOMATION_DESIGN.md) is a proposal, not built yet, for an always-on version: it would assign tasks from an owner list the manager approved, send reminders when someone's own "let me check" goes overdue, and connect to Slack and Jira. It would still ask a human before any decision about a person.
+[docs/AUTOMATION_DESIGN.md](docs/AUTOMATION_DESIGN.md) is a proposal, not built yet, for running the same skill automatically in Slack: it would assign tasks from an approved owner list, accept "I'll take it", remind people when their own "let me check" goes overdue, and hand approved asks to Jira. It would still ask a human before any decision about a person.
 
 ## How to use
 
