@@ -16,6 +16,26 @@ Why: a lead (often a peer without the title) spends more time deciding who can t
 - **Suggestions, not verdicts.** No ranking people, no "low performer" labels, no covert tactics, no playing people against each other.
 - **Private.** Outputs stay in `~/.team-nudge/` (or a folder the user names). Never paste chat content into Slack, email, tickets or public repos. Offer `--mask` (names → P1..Pn) when the user wants an extra layer.
 
+## Voice (two readers, two jobs)
+
+The person using this skill is usually tired and frustrated, and the team is often struggling. Everything you write must lower the temperature, not raise it.
+
+**To the lead (your chat replies and the report):**
+- Open with one calm line that acknowledges the situation ("This sounds like a lot to hold. Here's the short version."). Then get to the point. No lecture.
+- Plain words a non-manager understands. Say "taking on too much", not "load ceiling"; "not sure whose job it is", not "deflection"; "said they'd get back", not "open loop".
+- Lead with **3 things to do this week**. Details after, for whoever wants them.
+- Describe what people did, never what they are: "said 'let me check' 5 times, 2 came back", not "unreliable". Assume good intent: most pushback is busy people with unclear owners.
+- When the lead vents about someone, don't agree or pile on. Acknowledge the frustration, then show what the chats actually say.
+
+**To team members (every drafted message the lead may send):**
+- Sound like a kind colleague, not a manager with a dashboard.
+- Start with a specific thank-you or a no-pressure opener. Then **one** small ask, with a soft time ("by tomorrow 12pm if that works").
+- Give an easy way to say yes **and** an easy way to say "not now" ("or tell me a day that works", "shout if you're full").
+- Never put analysis in the message: no percentages, message counts, "after hours", role-doc quotes, or "you said X on 4 Nov". Those are for the lead only.
+- No blame words: missed, failed, again, always, never, "as I said". No CC-the-boss energy.
+- Match the language and tone they use in the chats (Manglish, BM, emoji) and keep it short enough to read on a phone.
+- Read it back as the receiver: would they feel accused or watched? If yes, rewrite.
+
 ## Steps
 
 ### 1. Intake (one message)
@@ -55,11 +75,11 @@ For each task:
 Rules: nobody who has repeatedly missed similar tasks sits on the user's critical path without a backup and an early internal deadline. Spread load — flag anyone already overloaded. If no one fits, say so and suggest splitting the task or escalating.
 
 ### 6. Draft the asks (user sends)
-One message per person, in the language and tone they use in the chats:
+One message per person, written as a normal friendly message (see **Voice**). It still has to make five things clear, in plain sentences: what the task is, what "done" looks like, by when, where to reply, and how much freedom they have (e.g. level 3: "go ahead and tell me after"). Example:
 
-> **Task:** … | **Output:** one file / one tick / one reply | **By:** day + time | **Done means:** 3 short lines | **Where:** this channel
+> Hi Arun, thanks for getting the posters out — they looked great. Could you take the thank-you email to our 180 guests? A draft in the shared drive by Thursday 3pm would be perfect, and I'll give it a quick look before it goes. Tell me if Thursday's tight and we'll pick another day.
 
-Add the autonomy line that matches their level (e.g. level 3: "Do it and tell me after"). For a missed deadline: one nudge, then a one-line, factual note to the manager — never cover silently.
+For something overdue: one friendly follow-up. If it's still stuck, a one-line, factual note to the manager. Never cover silently, never escalate in public.
 
 ### 7. Analyse + report
 ```bash
@@ -72,8 +92,10 @@ back on the same topic · **decisions handed back** — needs a mandate · **val
 a process gap, fix the template · **noise** — sarcasm only, friction not verdict), **overload flags with the
 JD gap quoted** from the docs, a **who-can-help matrix** ranked by proven
 follow-through, and **auto-nudge drafts** (Task / Output / By / Done means / Where).
-Then write `report.md` additions: assignment table, drafts, and a "Data limits" line.
-In chat: graph, pushback table, assignments and drafts only.
+The report is already ordered for a tired reader: Start here → Messages you can send →
+What people said → Who is carrying a lot → Small process changes → Who works with whom.
+In chat: one calm opening line, the 3 things to do this week, the assignment table and the
+messages. Offer the full report as a link, don't paste it.
 
 ## Mode B — process and skills report
 

@@ -260,138 +260,209 @@ def main(argv=None):
     (out / "graph.json").write_text(json.dumps(
         {"nodes": sorted(nodes), "edges": [{"from": f, "to": t, **k} for (f, t), k in edges.items()]}, indent=1))
 
-    # report.md
+    # report.md — written for a tired lead first, and every message for the person receiving it
+    def first(name):
+        """What a colleague would call them: 'Wei Jie' for Wei Jie Tan, 'Siti' for Siti Aminah,
+        'Ahmad' for Ahmad bin Ali. Edit the drafts if this guesses wrong."""
+        parts = name.split()
+        for i, w in enumerate(parts):
+            if w.lower() in ("bin", "binti", "a/l", "a/p", "anak", "s/o", "d/o") and i:
+                parts = parts[:i]
+                break
+        return " ".join(parts[:-1]) if len(parts) >= 3 else parts[0]
+    jd_gaps = {}
+    for f in overload:
+        jd_gaps[f["person"]] = ""
+        if docs_text and first(f["person"]) in docs_text:
+            for line in docs_text.splitlines():
+                if first(f["person"]) in line and re.search(r"escalat|hand off|leave|on-call|absorb", line, re.I):
+                    jd_gaps[f["person"]] = line.strip()
+                    break
+    helper = next((c["person"] for c in helpers if (c["follow"] or 0) >= 1), helpers[0]["person"] if helpers else None)
+    still_open = [o for o in loops_open if not o["closed_ts"]]
+    late = [o for o in loops_open if not o["closed_ts"] or (o["days"] or 0) > 2]
+
+    def subject_of(text):
+        """'the registration form' from 'Let me check with my team on the registration form…';
+        short words count when they lead into a kept word ('run' in 'run sheet')."""
+        keep = topic(text)
+        words = re.findall(r"[A-Za-z]+", text)
+        mark = [w.lower().rstrip("s") in keep for w in words]
+        for i in range(len(words) - 1):
+            if not mark[i] and mark[i + 1] and len(words[i]) >= 3 and words[i].lower() not in GENERIC | {"the", "and", "for", "with"}:
+                mark[i] = True
+        picked = [w for w, m in zip(words, mark) if m][:3]
+        return ("the " + " ".join(picked).lower()) if picked else None
+
+    # what to do first (max 3), in plain words
+    start_here = []
+    for f in overload[:1]:
+        start_here.append(f"**Take something off {first(f['person'])}'s plate** before asking them for anything new. They are carrying more than anyone else.")
+    if len(buckets["deflect"]) >= 2:
+        start_here.append(f"**Agree who owns what, in writing.** {len(buckets['deflect'])} times a task was passed around with \"I think that's under…?\". People weren't refusing; nobody had told them.")
+    if still_open:
+        names = ", ".join(sorted({first(o['person']) for o in still_open}))
+        start_here.append(f"**Close the open \"let me check\" items** with a friendly nudge to {names}, and ask for a date with every future \"let me check\".")
+    if not start_here and valid:
+        start_here.append("**Read the concerns with a good reason first.** They are early warnings that save time or money.")
+
     R = []
-    R.append("# Team analysis — nodes, load, pushback, nudges")
+    R.append("# Your team, in plain words")
     R.append("")
-    R.append("> Signals are evidence-cited work behaviour. This is a private coaching aid,")
-    R.append("> not a performance review. Nudges are DRAFTS — you send them.")
+    R.append("> Private notes for you. This is not a performance review, and nothing has been sent.")
+    R.append("> It only shows what was written in the chats — not what happened in person or in DMs.")
     R.append("")
-    R.append("## 1. Relationship nodes")
+    R.append("## Start here")
+    R.append("")
+    for i, x in enumerate(start_here or ["Nothing urgent stood out. Use the sections below to plan the next round of work."], 1):
+        R.append(f"{i}. {x}")
+    R.append("")
+
+    # ── messages you can send ──
+    R.append("## Messages you can send")
+    R.append("")
+    R.append("Each message thanks the person for something real, asks for one small thing, and makes it easy to say yes or suggest another time. Change the words so they sound like you. Don't paste numbers from this report into a message — they're for you, not for them.")
+    R.append("")
+    for f in overload:
+        p = first(f["person"])
+        R.append(f"**To {f['person']} (lighten the load):**")
+        hand = f" Could you pick one thing you're holding and pass it to {first(helper)}? A short note on where it stands is plenty — I'll let {first(helper)} know it's coming." if helper else " Could you tell me one thing you're holding that someone else could take over?"
+        R.append(f"> Hi {p}, thank you for everything you've picked up lately — a lot went smoothly because of you. I don't want it all sitting on your plate, though.{hand} Tomorrow by 5pm would be great, but tell me if another time works better.")
+        R.append(f"> ")
+        R.append(f"> And going forward: if something is going to eat into your evening, just tell me that day. That's exactly what I want to hear about, and it's never a bother.")
+        R.append("")
+        if helper:
+            R.append(f"**To {helper} (heads-up):**")
+            R.append(f"> Hi {first(helper)}, {p} will pass you one item with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!")
+            R.append("")
+    by_person = defaultdict(list)
+    for o in still_open:
+        subj = subject_of(o["text"])
+        if subj and subj not in by_person[o["person"]]:
+            by_person[o["person"]].append(subj)
+        by_person.setdefault(o["person"], [])
+    for person, subjects in by_person.items():
+        what = " and ".join(subjects) if subjects else "what you were checking"
+        R.append(f"**To {person} (friendly follow-up):**")
+        R.append(f"> Hi {first(person)}, just circling back on {what}. No need for the full answer yet — a quick reply with either the answer or a day that works for you is perfect. Could you let me know by tomorrow 12pm? Thanks!")
+        R.append("")
+    for d in buckets["decline"]:
+        R.append(f"**To {d['person']} (no-pressure check):**")
+        R.append(f"> Hi {first(d['person'])}, no problem at all if that doesn't work for you. Is there a time that does, or someone you'd suggest? Either answer helps.")
+        R.append("")
+    punters = sorted({p["person"] for p in buckets["punt"]})
+    if punters or len(buckets["deflect"]) >= 2:
+        to = punters[0] if punters else "whoever assigns the work"
+        R.append(f"**To {to} (one quick decision):**")
+        R.append(f"> Hi {first(to) if punters else 'there'}, could you help with one thing? A few tasks have been going back and forth because it isn't clear who owns them. I'll draft a short owner list — you'd only need to reply \"ok\" or change anything. It'll save everyone time next round.")
+        R.append("")
+
+    # ── what people said, and what to do with it ──
+    R.append("## What people said, and what to do with it")
+    R.append("")
+    R.append("Most pushback in a busy team is ordinary and polite. None of it is a verdict on a person — it tells you where the process needs help.")
+    R.append("")
+    R.append("**Concerns with a good reason — plan around these:**")
+    for v in valid:
+        tag = {"constraint": " *(cost or deadline warning)*", "decline": " *(busy, with a reason)*"}.get(v.get("kind"), "")
+        R.append(f"- {v['ts'][:10]} **{v['person']}**{tag}: “{v['text']}”")
+    if not valid:
+        R.append("- none in these chats")
+    R.append("")
+    if buckets["deflect"]:
+        R.append("**Not sure whose job it is — settle it with a written owner list:**")
+        for d in buckets["deflect"]:
+            jd = role_line(docs_text, d["person"]) if docs_text else ""
+            hit = overlap_words(d["text"], jd) if jd else []
+            note = f" — *their role guide also mentions {', '.join(hit)}: “{jd[:140]}”*" if hit else ""
+            R.append(f"- {d['ts'][:10]} **{d['person']}**: “{d['text']}”{note}")
+        R.append("")
+    if loops_open:
+        R.append("**Said they'd check and get back — did they?**")
+        for o in loops_open:
+            status = f"came back after {o['days']:g} days" if o["closed_ts"] else "**not yet**"
+            R.append(f"- {o['ts'][:10]} **{o['person']}**: “{o['text']}” → {status}")
+        R.append("")
+    if buckets["decline"]:
+        R.append("**Said no without a reason — ask kindly what would work:**")
+        for d in buckets["decline"]:
+            R.append(f"- {d['ts'][:10]} **{d['person']}**: “{d['text']}”")
+        R.append("")
+    if buckets["punt"]:
+        R.append("**Decisions passed back to the team — someone needs to decide:**")
+        for d in buckets["punt"]:
+            R.append(f"- {d['ts'][:10]} **{d['person']}**: “{d['text']}”")
+        R.append("")
+    if loops:
+        R.append("**Asked for approval many times — give a simple template and say what \"good enough\" looks like:**")
+        for l in loops[:6]:
+            R.append(f"- {l['ts'][:10]} **{l['person']}**: “{l['text']}”")
+        if len(loops) > 6:
+            R.append(f"- …and {len(loops) - 6} more")
+        R.append("")
+    if noise:
+        R.append("**Frustration (sarcastic remarks) — talk about it in person; don't act on the content:**")
+        for n in noise[:6]:
+            R.append(f"- {n['ts'][:10]} **{n['person']}**: “{n['text']}”")
+        if len(noise) > 6:
+            R.append(f"- …and {len(noise) - 6} more")
+        R.append("")
+
+    # ── load ──
+    R.append("## Who is carrying a lot, and who has room")
+    R.append("")
+    for f in overload:
+        gap = f" Their role guide says: *“{jd_gaps[f['person']]}”* — they haven't raised it, so you'll need to." if jd_gaps.get(f["person"]) else ""
+        R.append(f"- **{f['person']} is carrying a lot.** Finished {f['deliver']} things; {f['after']}% of their messages were sent outside working hours.{gap}")
+    if not overload:
+        R.append("- Nobody stands out as overloaded in these chats.")
+    for c in helpers:
+        if (c["follow"] or 0) >= 1:
+            note = f"finishes what they take on ({c['deliver']} done, {c['commit']} promised). A good first choice."
+        elif c["commit"] and c["follow"] is not None:
+            note = f"said \"I'll do it\" {c['commit']} times, {c['deliver']} done so far. Give a clear date with every ask."
+        elif c["deliver"]:
+            note = f"delivered {c['deliver']} thing{'s' if c['deliver'] > 1 else ''} in these chats without being chased."
+        elif c["questions"] >= 3:
+            note = f"asks questions before starting ({c['questions']}). A short written ask with an example helps."
+        else:
+            note = "not enough in the chats to tell. Ask them directly."
+        R.append(f"- **{c['person']}**: {note}")
+    R.append("")
+
+    # ── process ──
+    fixes = []
+    if len(buckets["deflect"]) >= 2:
+        fixes.append("**One owner list** (task → owner → backup), confirmed in one line by the manager, before the next task list goes out.")
+    if len(late) >= 2:
+        fixes.append("**Every \"let me check\" gets a date**, e.g. \"let me check, back to you by Thu 3pm\". Say it yourself first; others copy it.")
+    if buckets["punt"]:
+        fixes.append("**A one-line mandate** from the manager: \"X decides Y; tell me only if it costs more than Z\". Fewer things wait on one person.")
+    if len(loops) >= 3:
+        fixes.append("**A simple template** for drafts that need sign-off: who decides, by when, and what \"good enough\" means.")
+    for f in overload:
+        fixes.append(f"**Ask \"who else can take this?\"** before accepting {first(f['person'])}'s \"I can help\". Being willing isn't the same as having time.")
+    R.append("## Small changes that make the next round easier")
+    R.append("")
+    for x in fixes or ["Nothing recurring stood out in this period."]:
+        R.append(f"- {x}")
+    R.append("")
+
+    # ── who works with whom (least urgent, last) ──
+    R.append("## Who works with whom")
+    R.append("")
+    R.append("Arrows show who replied to or mentioned whom, at least 3 times. Thick clusters are where work actually flows.")
     R.append("")
     R.append("```mermaid")
     R.append(mermaid(nodes, edges))
     R.append("```")
     R.append("")
-    top = sorted(edges.items(), key=lambda kv: -sum(kv[1].values()))[:8]
-    R.append("**Strongest routes:** " + " · ".join(f"{f}→{t} ({sum(k.values())})" for (f, t), k in top))
-    R.append("")
     patch_edges = [(f, t, k) for (f, t), k in edges.items() if k["patch"]]
     if patch_edges:
-        R.append("**Patch dependency (who fixes whose holes):**")
+        R.append("**Who quietly fixes problems others raise:**")
         for f, t, k in patch_edges:
-            R.append(f"- {f} raises problems → **{t} patches** ({k['patch']}×) — dependency, not collaboration")
+            R.append(f"- {t} fixed things after {f} raised them ({k['patch']}×). Worth thanking — and worth checking it isn't always the same person.")
         R.append("")
-    R.append("## 2. Pushback: what to act on, what to talk about")
-    R.append("")
-    R.append("Pushback with a concrete reason is **information**: plan around it. Most pushback is polite and ordinary; none of it is a verdict on a person.")
-    R.append("")
-    R.append("**Valid pushback (act on it):**")
-    for v in valid:
-        tag = {"constraint": " · constraint", "decline": " · declined with a reason"}.get(v.get("kind"), "")
-        R.append(f"- {v['ts'][:16]} **{v['person']}**{tag}: “{v['text']}…”")
-    if not valid:
-        R.append("- none detected")
-    R.append("")
-    if buckets["decline"]:
-        R.append("**Declined without a reason (ask what would make it possible, or by when):**")
-        for d in buckets["decline"]:
-            R.append(f"- {d['ts'][:16]} **{d['person']}**: “{d['text']}…”")
-        R.append("")
-    if buckets["deflect"]:
-        R.append("**Owner questions (\"I think that's under X?\") — settle the owner in writing, don't argue it in chat:**")
-        for d in buckets["deflect"]:
-            jd = role_line(docs_text, d["person"]) if docs_text else ""
-            hit = overlap_words(d["text"], jd) if jd else []
-            note = f" · their role doc also lists *{', '.join(hit)}*: “{jd[:140]}”" if hit else ""
-            R.append(f"- {d['ts'][:16]} **{d['person']}**: “{d['text']}…”{note}")
-        R.append("")
-    if loops_open:
-        R.append("**\"Let me check and get back\" — did it come back?**")
-        for o in loops_open:
-            status = f"closed after {o['days']} days" if o["closed_ts"] else "**still open**"
-            R.append(f"- {o['ts'][:16]} **{o['person']}**: “{o['text']}…” → {status}")
-        R.append("")
-    if buckets["punt"]:
-        R.append("**Decisions handed back to the team (needs an owner, not a discussion):**")
-        for d in buckets["punt"]:
-            R.append(f"- {d['ts'][:16]} **{d['person']}**: “{d['text']}…”")
-        R.append("")
-    if loops:
-        R.append("**Validation loops (process gap — give templates, decide faster):**")
-        for l in loops[:6]:
-            R.append(f"- {l['ts'][:16]} **{l['person']}**: “{l['text']}…”")
-        if len(loops) > 6:
-            R.append(f"- …and {len(loops) - 6} more")
-        R.append("")
-    if noise:
-        R.append("**Noise (sarcasm — handle as friction, don't act on content):**")
-        for n in noise[:6]:
-            R.append(f"- {n['ts'][:16]} **{n['person']}**: “{n['text']}…”")
-        if len(noise) > 6:
-            R.append(f"- …and {len(noise) - 6} more")
-        R.append("")
-    R.append("## 3. Overload flags")
-    R.append("")
-    jd_gaps = {}
-    if overload:
-        for f in overload:
-            jd_gap = ""
-            if docs_text and f["person"].split()[0] in docs_text:
-                for line in docs_text.splitlines():
-                    if f["person"].split()[0] in line and re.search(r"escalat|hand off|leave|on-call|absorb", line, re.I):
-                        jd_gap = line.strip()
-                        break
-            jd_gaps[f["person"]] = jd_gap
-            gap_txt = f" — **JD gap:** “{jd_gap}”" if jd_gap else ""
-            R.append(f"- 🔴 **{f['person']}**: {f['after']}% after-hours, {f['msgs']} msgs, deliver {f['deliver']} vs commit {f['commit']}, asked-about {f['asked_about']}×{gap_txt}")
-    else:
-        R.append("- none detected")
-    R.append("")
-    R.append("## 4. Who can help, and how")
-    R.append("")
-    for c in helpers:
-        note = "follow-through proven" if (c["follow"] or 0) >= 1 else ("needs validation loops — give a template, not open-ended asks" if c["questions"] >= 3 else "capacity, skill match unverified")
-        R.append(f"- **{c['person']}** — {c['msgs']} msgs, {c['after']}% after-hours, follow-through {c['follow']}, questions {c['questions']} → {note}")
-    R.append("")
-    R.append("## 5. Nudge drafts (you send them)")
-    R.append("")
-    R.append("Every draft uses the same shape: Task · Output · By · Done means · Where. Edit the wording into your own voice before sending.")
-    R.append("")
-    helper = next((c["person"] for c in helpers if (c["follow"] or 0) >= 1), helpers[0]["person"] if helpers else "a named backup")
-    for f in overload:
-        R.append(f"**To {f['person']} (redistribute):**")
-        R.append(f"> Task: pick one of your open items and hand it to {helper} with a short note — you've delivered {f['deliver']} things, {f['after']}% of your messages after hours. | Output: one hand-off note | By: tomorrow 5pm | Done means: {helper} confirms they have it, and you stop working on it | Where: {main_channel}")
-        R.append("")
-        if jd_gaps.get(f["person"]):
-            R.append(f"**To {f['person']} (boundary, JD-backed):**")
-            R.append(f"> Task: log blockers instead of fixing silently — your role doc says: “{jd_gaps[f['person']][:160]}” | Output: one line in the tracker when the load goes past normal hours | By: ongoing | Done means: no more late-night catch-up that nobody knows about | Where: {main_channel}")
-            R.append("")
-    still_open = [o for o in loops_open if not o["closed_ts"]]
-    for o in still_open:
-        R.append(f"**To {o['person']} (close the loop):**")
-        R.append(f"> Task: come back on “{o['text'][:90]}” ({o['ts'][:10]}) | Output: the answer, or a new date | By: tomorrow 12pm | Done means: one reply in the thread | Where: {o['channel'] or main_channel}")
-        R.append("")
-    fixes = []
-    if len(buckets["deflect"]) >= 2:
-        fixes.append(f"Write an owner list for recurring tasks (task → owner → backup) and get it confirmed in one line by the manager — {len(buckets['deflect'])} tasks bounced between people with \"I think that's under…?\".")
-    late = [o for o in loops_open if not o["closed_ts"] or (o["days"] or 0) > 2]
-    if len(late) >= 2:
-        fixes.append(f"Every \"let me check\" gets a date (\"…by Thu 3pm\") — {len(loops_open)} deferrals, {len(late)} came back late or not at all.")
-    if buckets["punt"]:
-        who = ", ".join(sorted({p["person"] for p in buckets["punt"]}))
-        n = len(buckets["punt"])
-        fixes.append(f"Ask {who} for a one-line mandate (\"X decides Y; tell me only if it costs more than Z\") — {n} decision{'s were' if n > 1 else ' was'} handed back to the team.")
-    if len(loops) >= 3:
-        fixes.append(f"A decision template for drafts (who decides, by when, what \"good enough\" means) — {len(loops)} approval loops.")
-    for f in overload:
-        fixes.append(f"Stop routing to {f['person']} by default: say \"who else can take this?\" before accepting their \"I can help\".")
-    R.append("**To the lead (process fixes, evidence-cited):**")
-    for x in fixes or ["no recurring process gap detected in this period"]:
-        R.append(f"- {x}")
-    R.append("")
-    R.append("**Data limits:** chats show what was written, not what happened in person or in DMs. Use this to decide what to ask about, not to conclude.")
-    R.append("")
     (out / "report.md").write_text("\n".join(R) + "\n")
     print(f"analysis → {out}/ (graph.md, report.md, graph.json) · {len(valid)} valid pushback · {len(buckets['deflect'])} owner questions · {sum(1 for o in loops_open if not o['closed_ts'])} open loops · {len(noise)} noise · {len(overload)} overload flag(s)")
 

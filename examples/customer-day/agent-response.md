@@ -1,55 +1,57 @@
 # Example: what team-nudge answers in chat
 
-All people and messages are fictional (`fixtures/scenarios/events-team`). The numbers and quotes below come from [`report.md`](report.md) and [`stats.md`](stats.md), which the scripts generated from that corpus.
+All people and messages are fictional (`fixtures/scenarios/events-team`). The facts below come from [`report.md`](report.md) and [`stats.md`](stats.md), which the scripts generated from that corpus.
 
 ---
 
 **Mei Ling asks:**
 
-> Customer Day is over. Here are our Slack export and the WhatsApp group. Who should take the post-event work: thank-you emails to the 180 guests, vendor payments, the feedback survey, the photo album post, and booking next year's venue? Also, Siti looks tired. I'm Mei Ling.
+> Customer Day is over and honestly I'm exhausted. Half the time nobody knew who was doing what. Here are our Slack export and the WhatsApp group. Who should take the post-event work: thank-you emails to the 180 guests, vendor payments, the feedback survey, the photo album post, and booking next year's venue? Also, Siti looks really tired. I'm Mei Ling.
 
 ---
 
 **team-nudge:**
 
-I read 67 messages from 2 to 20 Nov (Slack #customer-day and the WhatsApp group) and the roles doc. This is what the chats show, not what happened in person or in DMs.
+That was a lot to hold together, and the event still happened. Here's the short version.
 
-### What stood out
+### Three things for this week
 
-1. **Siti carried the event.** She delivered 8 things: the guest list, the registration form, the goodie bags, name tags and the reminder emails. 60% of her messages were sent after 7pm. Her role doc says *"Escalate to the coordinator if workload exceeds normal hours"*, and she never did. She just said "Ok no problem, can manage" (6 Nov). This is the main thing to fix.
-2. **Most pushback was reasonable.** Farid was in the warehouse audit and offered "from next Monday" (2 Nov), then took catering as soon as it ended (6 Nov). Nurul flagged the RM2,000 deposit deadline twice and the RM800 goodie-bag overrun. Both saved money. Treat them as early warnings, not resistance.
-3. **Owners were unclear, not people unwilling.** Seven times a task was bounced as "I think that's under X?". Three were Jessica, about the venue contract and goodie bags. The roles doc puts both under procurement. Daniel's reply was "sort it out among yourselves" (3 Nov), so the bouncing continued. That's a missing owner list, not a Jessica problem.
-4. **Arun's "let me check" often didn't come back.** 5 deferrals: posters came back after 5 days, but the registration form never did (Siti built it on 4 Nov), and the run-sheet check is still open.
+1. **Give Siti a break first.** Siti quietly picked up the registration form, the goodie bags, the name tags and the reminder emails, mostly in the evenings. Take something off Siti's plate before anything new goes to anyone.
+2. **Agree who owns what, in writing.** Seven times a task got passed around with "I think that's under…?". Nobody was refusing. Nobody had told them. A one-line OK from Daniel on an owner list fixes most of this.
+3. **Ask for a date with every "let me check".** Two of Arun's "let me check" items haven't come back yet: the registration form and the run sheet. A friendly follow-up is enough.
 
-### Suggested owners
+### Who could take what
 
-| Task | Owner | Backup | Why (evidence) | Autonomy level |
-|---|---|---|---|---|
-| Thank-you emails to 180 guests | **Arun** | Siti (template only) | It's copy and comms, which is in his role doc. Short, dated ask, because open-ended ones stalled. | 2 · tell me before sending |
-| Vendor payments | **Nurul** | Jessica | Budget and payments are her role. She tracked every deposit and quote on time. | 4 · tell me only on exceptions |
-| Feedback survey + summary | **Wei Jie** | Arun | He reuses the registration form backend. Delivered AV and the tech check on the day he said. | 3 · do it, tell me after |
-| Photo album post | **Arun** | Wei Jie | Social media is his. Posters landed once a date was set (14 Nov). | 2 · tell me before posting |
-| Book next year's venue | **Jessica** | Nurul (deposit) | The roles doc lists venue contracts under procurement. She signed this year's within 15 min of the go-ahead (5 Nov). | 3 · do it, tell me after |
-| — | **Not Siti** | — | She absorbed 5 tasks outside her role. Give her nothing new this round. | — |
+| Task | Suggested | Backup | Why |
+|---|---|---|---|
+| Vendor payments | **Nurul** | Jessica | Budget and payments are Nurul's area, and Nurul flagged every deposit deadline early. |
+| Book next year's venue | **Jessica** | Nurul | Venue contracts sit with procurement in the roles doc. Jessica signed this year's within 15 minutes of the go-ahead. |
+| Feedback survey | **Wei Jie** | Arun | Can reuse the registration form. Finished AV and the tech check exactly when promised. |
+| Thank-you email + photo album | **Arun** | Wei Jie | Copy and social media are Arun's. The posters landed once there was a clear date, so give one. |
+| — | **Not Siti, this round** | — | Siti has earned a lighter round. |
 
-### Drafts (you send them)
+### Messages you can send
+
+Change the words so they sound like you.
 
 **To Siti**
-> Thank you for carrying so much of Customer Day. The guest list, form, goodie bags and name tags were all you. For the post-event work I'm keeping you off the list on purpose. If anything lands on you after 7pm, tell me the same day and I'll move it.
+> Hi Siti, thank you for everything you picked up for Customer Day. The guest list, the form, the goodie bags, so much of it went smoothly because of you. I'm keeping you off the post-event list on purpose so you can catch your breath. And going forward, if something's going to eat into your evening, just tell me that day. I really want to know, and it's never a bother.
 
 **To Arun**
-> Task: thank-you email to the 180 guests + the photo album post | Output: email draft in the drive, album post scheduled | By: Thu 3pm | Done means: draft sent to me for a quick look, album link in the tracker | Where: #customer-day. Before you send, check the draft with me.
+> Hi Arun, thanks for the posters, they looked great! Could you take the thank-you email to our 180 guests and the photo album post? A draft in the drive by Thursday 3pm would be perfect, and I'll give it a quick look before it goes out. Tell me if Thursday's tight and we'll pick another day.
 
 **To Jessica**
-> Task: book next year's venue | Output: signed contract | By: 15 Dec | Done means: date held in writing, deposit amount sent to Nurul | Where: #customer-day. Venue contracts sit with procurement in the roles doc, so this one's yours. Do it and tell me after.
+> Hi Jessica, thanks for sorting the venue so quickly this year. Could you book next year's too? Same hall if it's free. Go ahead and tell me after, and send Nurul the deposit amount when you have it. Anything you're unsure about, just ask.
 
-**To Daniel** (one line)
-> Could you confirm this owner list in one line: venue and supplier contracts = Jessica, payments = Nurul, comms and copy = Arun, forms and AV = Wei Jie, guests = Siti, catering and logistics = Farid. It'll stop the "I think that's under…?" loops next time.
+**To Daniel**
+> Hi Daniel, could you help with one thing? A few tasks went back and forth this time because it wasn't clear who owned them. I've drafted a short owner list below. You'd only need to reply "ok" or change anything. It'll save us a lot of back-and-forth next time.
+>
+> Venue and supplier contracts: Jessica · Payments: Nurul · Copy and social: Arun · Forms and AV: Wei Jie · Guests and name tags: Siti · Catering and logistics: Farid
 
-### Process fixes for next year
+### For next time
 
-1. **An owner list**, confirmed by Daniel in one line, before the task list goes out.
-2. **Every "let me check" gets a date**: "let me check, back to you by Thu 3pm".
-3. **Ask "who else can take this?"** before accepting Siti's "I can help".
+- Send the owner list together with the task list.
+- Say "let me check, back to you by Thu 3pm" yourself. People copy what the coordinator does.
+- When Siti says "I can help", ask "who else could take this?" first. Being willing isn't the same as having time.
 
-*Private coaching aid, not a performance review. Nothing was sent.*
+*These are private notes for you, based only on what was written in the chats. Nothing has been sent.*

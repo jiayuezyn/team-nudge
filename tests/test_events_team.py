@@ -21,34 +21,41 @@ def section(report, start, end):
     return report.split(start)[1].split(end)[0]
 
 def test_reasoned_pushback_is_valid(tmp_path):
-    valid = section(run(tmp_path), "**Valid pushback", "**Declined without")
-    assert "Farid Hassan** · declined with a reason" in valid
-    assert valid.count("Nurul Izzah** · constraint") == 3  # deposit x2 + RM800 over budget
+    valid = section(run(tmp_path), "**Concerns with a good reason", "**Not sure whose job")
+    assert "Farid Hassan** *(busy, with a reason)*" in valid
+    assert valid.count("Nurul Izzah** *(cost or deadline warning)*") == 3  # deposit x2 + RM800 over budget
     assert "Arun Kumar" not in valid  # "tied up, will revert" is a deferral, not a reasoned decline
 
 def test_deflection_checked_against_role_doc(tmp_path):
-    owners = section(run(tmp_path), "**Owner questions", "**\"Let me check")
+    owners = section(run(tmp_path), "**Not sure whose job", "**Said they'd check")
     venue = next(l for l in owners.splitlines() if "venue contract" in l)
-    assert "role doc also lists *contract, venue*" in venue
+    assert "role guide also mentions contract, venue" in venue
     posters = next(l for l in owners.splitlines() if "we only do the posters" in l)
-    assert "role doc" not in posters  # describing your own job correctly is not flagged
+    assert "role guide" not in posters  # describing your own job correctly is not flagged
 
 def test_loops_close_only_on_the_same_topic(tmp_path):
-    loops = section(run(tmp_path), "did it come back?**", "**Decisions handed back")
+    loops = section(run(tmp_path), "get back — did they?**", "**Said no without")
     line = lambda needle: next(l for l in loops.splitlines() if needle in l)
-    assert "still open" in line("on the registration form")  # Siti built the form; Arun never came back on it
-    assert "closed after" in line("poster timeline")         # posters delivered
-    assert "still open" in line("run sheet tonight")
+    assert "not yet" in line("on the registration form")  # Siti built the form; Arun never came back on it
+    assert "came back after" in line("poster timeline")         # posters delivered
+    assert "not yet" in line("run sheet tonight")
 
 def test_manager_punt_and_overload(tmp_path):
     report = run(tmp_path)
-    assert "sort it out among yourselves" in section(report, "**Decisions handed back", "## 3.")
-    assert "🔴 **Siti Aminah**" in report and "Escalate to the coordinator" in report
-    assert "To Arun Kumar (close the loop)" in report
+    assert "sort it out among yourselves" in section(report, "**Decisions passed back", "## Who is carrying")
+    assert "**Siti Aminah is carrying a lot.**" in report and "Escalate to the coordinator" in report
+    assert "To Daniel Lim (one quick decision)" in report
+
+def test_one_friendly_follow_up_per_person(tmp_path):
+    msgs = section(run(tmp_path), "## Messages you can send", "## What people said")
+    assert msgs.count("To Arun Kumar (friendly follow-up)") == 1
+    assert "circling back on the registration form and the run sheet" in msgs
+    assert "Hi Wei Jie," in msgs and "Hi Wei," not in msgs  # three-word Chinese name: given name, not 'Wei'
+    assert "Hi Jessica, no problem at all" in msgs
 
 def test_drafts_are_data_driven_and_me_is_not_scored(tmp_path):
     report = run(tmp_path)
     for leftover in ("reconciliation", "vendor list", "pipeline", "scope change"):
         assert leftover not in report, f"hardcoded text from another corpus: {leftover}"
-    assert "**Mei Ling Tan**" not in section(report, "## 4.", "## 5.")
-    assert "Noise (sarcasm" not in report  # a polite team produces no noise bucket
+    assert "**Mei Ling Tan**" not in section(report, "## Who is carrying", "## Small changes")
+    assert "Frustration (sarcastic" not in report  # a polite team produces no frustration bucket

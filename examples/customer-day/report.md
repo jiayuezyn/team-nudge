@@ -1,9 +1,87 @@
-# Team analysis — nodes, load, pushback, nudges
+# Your team, in plain words
 
-> Signals are evidence-cited work behaviour. This is a private coaching aid,
-> not a performance review. Nudges are DRAFTS — you send them.
+> Private notes for you. This is not a performance review, and nothing has been sent.
+> It only shows what was written in the chats — not what happened in person or in DMs.
 
-## 1. Relationship nodes
+## Start here
+
+1. **Take something off Siti's plate** before asking them for anything new. They are carrying more than anyone else.
+2. **Agree who owns what, in writing.** 7 times a task was passed around with "I think that's under…?". People weren't refusing; nobody had told them.
+3. **Close the open "let me check" items** with a friendly nudge to Arun, and ask for a date with every future "let me check".
+
+## Messages you can send
+
+Each message thanks the person for something real, asks for one small thing, and makes it easy to say yes or suggest another time. Change the words so they sound like you. Don't paste numbers from this report into a message — they're for you, not for them.
+
+**To Siti Aminah (lighten the load):**
+> Hi Siti, thank you for everything you've picked up lately — a lot went smoothly because of you. I don't want it all sitting on your plate, though. Could you pick one thing you're holding and pass it to Wei Jie? A short note on where it stands is plenty — I'll let Wei Jie know it's coming. Tomorrow by 5pm would be great, but tell me if another time works better.
+> 
+> And going forward: if something is going to eat into your evening, just tell me that day. That's exactly what I want to hear about, and it's never a bother.
+
+**To Wei Jie Tan (heads-up):**
+> Hi Wei Jie, Siti will pass you one item with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!
+
+**To Arun Kumar (friendly follow-up):**
+> Hi Arun, just circling back on the registration form and the run sheet. No need for the full answer yet — a quick reply with either the answer or a day that works for you is perfect. Could you let me know by tomorrow 12pm? Thanks!
+
+**To Jessica Ong (no-pressure check):**
+> Hi Jessica, no problem at all if that doesn't work for you. Is there a time that does, or someone you'd suggest? Either answer helps.
+
+**To Daniel Lim (one quick decision):**
+> Hi Daniel, could you help with one thing? A few tasks have been going back and forth because it isn't clear who owns them. I'll draft a short owner list — you'd only need to reply "ok" or change anything. It'll save everyone time next round.
+
+## What people said, and what to do with it
+
+Most pushback in a busy team is ordinary and polite. None of it is a verdict on a person — it tells you where the process needs help.
+
+**Concerns with a good reason — plan around these:**
+- 2026-11-02 **Farid Hassan** *(busy, with a reason)*: “This week quite packed with the warehouse audit, can someone else take catering? I can help from next Monday.”
+- 2026-11-03 **Nurul Izzah** *(cost or deadline warning)*: “Before anyone signs the venue, the deposit is RM2,000 and non-refundable after 6 Nov, so we need the date confirmed in writing by Thursday.”
+- 2026-11-05 **Nurul Izzah** *(cost or deadline warning)*: “Reminder: venue date must be confirmed in writing by tomorrow 12pm or the RM2,000 deposit is at risk.”
+- 2026-11-10 **Nurul Izzah** *(cost or deadline warning)*: “Goodie bag quote came in at RM28 each, so 200 bags is RM800 over the budget line. Need Daniel's approval first before anyone orders.”
+
+**Not sure whose job it is — settle it with a written owner list:**
+- 2026-11-02 **Jessica Ong**: “For the venue contract, I think that's more under marketing side? Usually they handle events.” — *their role guide also mentions contract, venue: “Procurement (Jessica Ong): all vendor contracts and supplier quotes, including the venue, catering contracts and merchandise such as goodie ”*
+- 2026-11-02 **Arun Kumar**: “Hmm not really ours, we only do the posters and social media.”
+- 2026-11-03 **Jessica Ong**: “Can, but I'm not familiar with the event side leh. Maybe Siti can help with the details?”
+- 2026-11-04 **Wei Jie Tan**: “I thought Arun was handling the registration form together with the AV checklist?” — *their role guide also mentions form, registration: “IT / AV (Wei Jie Tan): AV setup, registration form backend, venue tech check.”*
+- 2026-11-04 **Arun Kumar**: “I'm only on the form design, the backend is IT right?”
+- 2026-11-10 **Jessica Ong**: “I think goodie bags should be under marketing since it's branding?” — *their role guide also mentions bag, goodie: “Procurement (Jessica Ong): all vendor contracts and supplier quotes, including the venue, catering contracts and merchandise such as goodie ”*
+- 2026-11-10 **Arun Kumar**: “We can design the sticker but sourcing is procurement right?”
+
+**Said they'd check and get back — did they?**
+- 2026-11-02 **Arun Kumar**: “Let me check with my team on the registration form and get back to you.” → **not yet**
+- 2026-11-04 **Arun Kumar**: “Still checking, will update you by tomorrow.” → **not yet**
+- 2026-11-09 **Arun Kumar**: “Let me check on the poster timeline and get back to you.” → came back after 5.3 days
+- 2026-11-13 **Arun Kumar**: “Sorry, was tied up with the product launch. Will check and revert tomorrow.” → came back after 0.9 days
+- 2026-11-19 **Arun Kumar**: “Let me check the run sheet tonight and get back.” → **not yet**
+
+**Said no without a reason — ask kindly what would work:**
+- 2026-11-16 **Jessica Ong**: “I'm not sure I can make it that early, maybe Wei Jie?”
+
+**Decisions passed back to the team — someone needs to decide:**
+- 2026-11-03 **Daniel Lim**: “Can you guys sort it out among yourselves? I trust the team.”
+
+## Who is carrying a lot, and who has room
+
+- **Siti Aminah is carrying a lot.** Finished 8 things; 60% of their messages were sent outside working hours. Their role guide says: *“Admin (Siti Aminah): guest list, name tags, registration desk on the day. Escalate to the coordinator if workload exceeds normal hours.”* — they haven't raised it, so you'll need to.
+- **Wei Jie Tan**: finishes what they take on (2 done, 1 promised). A good first choice.
+- **Arun Kumar**: said "I'll do it" 3 times, 1 done so far. Give a clear date with every ask.
+- **Farid Hassan**: delivered 2 things in these chats without being chased.
+- **Nurul Izzah**: not enough in the chats to tell. Ask them directly.
+- **Daniel Lim**: not enough in the chats to tell. Ask them directly.
+- **Jessica Ong**: delivered 1 thing in these chats without being chased.
+
+## Small changes that make the next round easier
+
+- **One owner list** (task → owner → backup), confirmed in one line by the manager, before the next task list goes out.
+- **Every "let me check" gets a date**, e.g. "let me check, back to you by Thu 3pm". Say it yourself first; others copy it.
+- **A one-line mandate** from the manager: "X decides Y; tell me only if it costs more than Z". Fewer things wait on one person.
+- **Ask "who else can take this?"** before accepting Siti's "I can help". Being willing isn't the same as having time.
+
+## Who works with whom
+
+Arrows show who replied to or mentioned whom, at least 3 times. Thick clusters are where work actually flows.
 
 ```mermaid
 graph LR
@@ -27,78 +105,4 @@ graph LR
   siti -->|reply:3| mei
   jessica -->|reply:1 mention:2| wei
 ```
-
-**Strongest routes:** Mei Ling Tan→Siti Aminah (7) · Mei Ling Tan→Daniel Lim (4) · Nurul Izzah→Mei Ling Tan (4) · Mei Ling Tan→Jessica Ong (4) · Mei Ling Tan→Arun Kumar (4) · Daniel Lim→Mei Ling Tan (3) · Siti Aminah→Wei Jie Tan (3) · Wei Jie Tan→Arun Kumar (3)
-
-## 2. Pushback: what to act on, what to talk about
-
-Pushback with a concrete reason is **information**: plan around it. Most pushback is polite and ordinary; none of it is a verdict on a person.
-
-**Valid pushback (act on it):**
-- 2026-11-02T15:40 **Farid Hassan** · declined with a reason: “This week quite packed with the warehouse audit, can someone else take catering? I can help from next Monday.…”
-- 2026-11-03T10:52 **Nurul Izzah** · constraint: “Before anyone signs the venue, the deposit is RM2,000 and non-refundable after 6 Nov, so we need the date confirmed in writing by Thursday.…”
-- 2026-11-05T09:05 **Nurul Izzah** · constraint: “Reminder: venue date must be confirmed in writing by tomorrow 12pm or the RM2,000 deposit is at risk.…”
-- 2026-11-10T12:10 **Nurul Izzah** · constraint: “Goodie bag quote came in at RM28 each, so 200 bags is RM800 over the budget line. Need Daniel's approval first before anyone orders.…”
-
-**Declined without a reason (ask what would make it possible, or by when):**
-- 2026-11-16T11:15 **Jessica Ong**: “I'm not sure I can make it that early, maybe Wei Jie?…”
-
-**Owner questions ("I think that's under X?") — settle the owner in writing, don't argue it in chat:**
-- 2026-11-02T16:02 **Jessica Ong**: “For the venue contract, I think that's more under marketing side? Usually they handle events.…” · their role doc also lists *contract, venue*: “Procurement (Jessica Ong): all vendor contracts and supplier quotes, including the venue, catering contracts and merchandise such as goodie ”
-- 2026-11-02T16:20 **Arun Kumar**: “Hmm not really ours, we only do the posters and social media.…”
-- 2026-11-03T13:40 **Jessica Ong**: “Can, but I'm not familiar with the event side leh. Maybe Siti can help with the details?…”
-- 2026-11-04T15:10 **Wei Jie Tan**: “I thought Arun was handling the registration form together with the AV checklist?…” · their role doc also lists *form, registration*: “IT / AV (Wei Jie Tan): AV setup, registration form backend, venue tech check.”
-- 2026-11-04T15:25 **Arun Kumar**: “I'm only on the form design, the backend is IT right?…”
-- 2026-11-10T11:00 **Jessica Ong**: “I think goodie bags should be under marketing since it's branding?…” · their role doc also lists *bag, goodie*: “Procurement (Jessica Ong): all vendor contracts and supplier quotes, including the venue, catering contracts and merchandise such as goodie ”
-- 2026-11-10T11:30 **Arun Kumar**: “We can design the sticker but sourcing is procurement right?…”
-
-**"Let me check and get back" — did it come back?**
-- 2026-11-02T14:05 **Arun Kumar**: “Let me check with my team on the registration form and get back to you.…” → **still open**
-- 2026-11-04T11:20 **Arun Kumar**: “Still checking, will update you by tomorrow.…” → **still open**
-- 2026-11-09T10:15 **Arun Kumar**: “Let me check on the poster timeline and get back to you.…” → closed after 5.3 days
-- 2026-11-13T17:40 **Arun Kumar**: “Sorry, was tied up with the product launch. Will check and revert tomorrow.…” → closed after 0.9 days
-- 2026-11-19T15:00 **Arun Kumar**: “Let me check the run sheet tonight and get back.…” → **still open**
-
-**Decisions handed back to the team (needs an owner, not a discussion):**
-- 2026-11-03T10:30 **Daniel Lim**: “Can you guys sort it out among yourselves? I trust the team.…”
-
-## 3. Overload flags
-
-- 🔴 **Siti Aminah**: 60% after-hours, 15 msgs, deliver 8 vs commit 3, asked-about 5× — **JD gap:** “Admin (Siti Aminah): guest list, name tags, registration desk on the day. Escalate to the coordinator if workload exceeds normal hours.”
-
-## 4. Who can help, and how
-
-- **Wei Jie Tan** — 8 msgs, 0% after-hours, follow-through 2.0, questions 1 → follow-through proven
-- **Arun Kumar** — 9 msgs, 11% after-hours, follow-through 0.33, questions 2 → capacity, skill match unverified
-- **Farid Hassan** — 5 msgs, 0% after-hours, follow-through None, questions 0 → capacity, skill match unverified
-- **Nurul Izzah** — 6 msgs, 0% after-hours, follow-through None, questions 0 → capacity, skill match unverified
-- **Daniel Lim** — 5 msgs, 0% after-hours, follow-through None, questions 2 → capacity, skill match unverified
-- **Jessica Ong** — 7 msgs, 0% after-hours, follow-through None, questions 3 → needs validation loops — give a template, not open-ended asks
-
-## 5. Nudge drafts (you send them)
-
-Every draft uses the same shape: Task · Output · By · Done means · Where. Edit the wording into your own voice before sending.
-
-**To Siti Aminah (redistribute):**
-> Task: pick one of your open items and hand it to Wei Jie Tan with a short note — you've delivered 8 things, 60% of your messages after hours. | Output: one hand-off note | By: tomorrow 5pm | Done means: Wei Jie Tan confirms they have it, and you stop working on it | Where: customer-day
-
-**To Siti Aminah (boundary, JD-backed):**
-> Task: log blockers instead of fixing silently — your role doc says: “Admin (Siti Aminah): guest list, name tags, registration desk on the day. Escalate to the coordinator if workload exceeds normal hours.” | Output: one line in the tracker when the load goes past normal hours | By: ongoing | Done means: no more late-night catch-up that nobody knows about | Where: customer-day
-
-**To Arun Kumar (close the loop):**
-> Task: come back on “Let me check with my team on the registration form and get back to you.” (2026-11-02) | Output: the answer, or a new date | By: tomorrow 12pm | Done means: one reply in the thread | Where: customer-day
-
-**To Arun Kumar (close the loop):**
-> Task: come back on “Still checking, will update you by tomorrow.” (2026-11-04) | Output: the answer, or a new date | By: tomorrow 12pm | Done means: one reply in the thread | Where: customer-day
-
-**To Arun Kumar (close the loop):**
-> Task: come back on “Let me check the run sheet tonight and get back.” (2026-11-19) | Output: the answer, or a new date | By: tomorrow 12pm | Done means: one reply in the thread | Where: customer-day
-
-**To the lead (process fixes, evidence-cited):**
-- Write an owner list for recurring tasks (task → owner → backup) and get it confirmed in one line by the manager — 7 tasks bounced between people with "I think that's under…?".
-- Every "let me check" gets a date ("…by Thu 3pm") — 5 deferrals, 4 came back late or not at all.
-- Ask Daniel Lim for a one-line mandate ("X decides Y; tell me only if it costs more than Z") — 1 decision was handed back to the team.
-- Stop routing to Siti Aminah by default: say "who else can take this?" before accepting their "I can help".
-
-**Data limits:** chats show what was written, not what happened in person or in DMs. Use this to decide what to ask about, not to conclude.
 

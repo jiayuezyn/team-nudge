@@ -46,8 +46,8 @@ A fictional office team planning a Customer Day: 8 people, 67 messages across Sl
 
 ![example response](docs/screenshots/example-response.png)
 
-- [What team-nudge answers in chat](examples/customer-day/agent-response.md): what stood out, suggested owners, drafted messages
-- [The generated report](examples/customer-day/report.md): pushback sorted into act-on vs talk-about, open "let me check" loops, overload flags
+- [What team-nudge answers in chat](examples/customer-day/agent-response.md): three things to do this week, who could take what, and friendly messages ready to send
+- [The full report](examples/customer-day/report.md): start here, messages, what people said and what to do with it, who's carrying a lot
 - [The numbers](examples/customer-day/stats.md) and [who talks to whom](examples/customer-day/graph.md)
 
 ![who talks to whom](docs/screenshots/example-graph.png)
