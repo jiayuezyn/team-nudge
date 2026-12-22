@@ -323,17 +323,74 @@ def main(argv=None):
     R.append("")
     R.append("Each message thanks the person for something real, asks for one small thing, and makes it easy to say yes or suggest another time. Change the words so they sound like you. Don't paste numbers from this report into a message — they're for you, not for them.")
     R.append("")
+    overloaded_names = {f["person"] for f in overload}
+
+    def handoff(person):
+        """The concrete thing this person should pass on, and to whom: work they took on
+        that sits in someone else's role line (e.g. goodie bags → procurement). Falls back
+        to their most recent piece of work, passed to the best helper."""
+        roles = {}
+        for other in stats:
+            if other in overloaded_names or other == person or other == a.me:
+                continue
+            line = role_line(docs_text, other) if docs_text else ""
+            if line:
+                label = re.sub(r"^\s*\d+[.)]\s*", "", line.split("(")[0]).strip(" :-")
+                roles[other] = (topic(line), label)
+        best, best_score, best_at = None, 0, ""
+        mine = sorted((m for m in msgs if m["person"] == person), key=parse_ts)
+        for m in mine:
+            words = topic(m["text"])
+            for other, (rwords, label) in roles.items():
+                hit = words & rwords
+                if not hit:
+                    continue
+                # the longest run of adjacent matching words: "goodie bags", not "suppliers … goodie bags"
+                toks = re.findall(r"[A-Za-z]+", m["text"])
+                runs, cur = [], []
+                for w in toks:
+                    if w.lower().rstrip("s") in hit:
+                        cur.append(w.lower())
+                    else:
+                        if cur:
+                            runs.append(cur)
+                        cur = []
+                if cur:
+                    runs.append(cur)
+                run = max(runs, key=len) if runs else []
+                if len(run) >= 2 and (len(run) > best_score or (len(run) == best_score and m["ts"] > best_at)):
+                    best, best_score, best_at = ("the " + " ".join(run[:3]), other, label), len(run), m["ts"]
+        if best:
+            return best
+        # fallback: the last thing they fixed or built ("fixed the procurement casing issue")
+        DID = re.compile(r"\b(?:fixed|rebuilt|patched|built|made|ordered|sorted|handled|updated|set up)\s+(?:the\s+|a\s+)?([a-z]+(?:\s+[a-z]+){0,2})", re.I)
+        for m in reversed(mine):
+            hit = DID.search(m["text"])
+            if hit:
+                words = [w for w in hit.group(1).lower().split() if w not in STOP and w not in {"properly", "again", "too", "also", "this", "time"}]
+                if words:
+                    return ("the " + " ".join(words), helper, "") if helper else (None, None, "")
+        return (None, helper, "")
+
     for f in overload:
         p = first(f["person"])
+        thing, to, label = handoff(f["person"])
         R.append(f"**To {f['person']} (lighten the load):**")
-        hand = f" Could you pick one thing you're holding and pass it to {first(helper)}? A short note on where it stands is plenty — I'll let {first(helper)} know it's coming." if helper else " Could you tell me one thing you're holding that someone else could take over?"
+        if thing and to:
+            why = f" It's usually {first(to)}'s area anyway." if label else ""
+            hand = f" Could you pass {thing} over to {first(to)}?{why} A short note on where it stands is plenty — I'll let {first(to)} know it's coming."
+        elif to:
+            hand = f" Could you tell me which of your tasks {first(to)} could take over? I'll set it up with {first(to)}."
+        else:
+            hand = " Could you tell me which of your tasks someone else could take over?"
         R.append(f"> Hi {p}, thank you for everything you've picked up lately — a lot went smoothly because of you. I don't want it all sitting on your plate, though.{hand} Tomorrow by 5pm would be great, but tell me if another time works better.")
         R.append(f"> ")
         R.append(f"> And going forward: if something is going to eat into your evening, just tell me that day. That's exactly what I want to hear about, and it's never a bother.")
         R.append("")
-        if helper:
-            R.append(f"**To {helper} (heads-up):**")
-            R.append(f"> Hi {first(helper)}, {p} will pass you one item with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!")
+        if to:
+            what = thing or "one item"
+            R.append(f"**To {to} (heads-up):**")
+            R.append(f"> Hi {first(to)}, {p} will pass you {what} with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!")
             R.append("")
     by_person = defaultdict(list)
     for o in still_open:

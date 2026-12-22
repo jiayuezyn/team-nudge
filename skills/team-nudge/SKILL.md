@@ -30,6 +30,7 @@ The person using this skill is usually tired and frustrated, and the team is oft
 **To team members (every drafted message the lead may send):**
 - Sound like a kind colleague, not a manager with a dashboard.
 - Start with a specific thank-you or a no-pressure opener. Then **one** small ask, with a soft time ("by tomorrow 12pm if that works").
+- Make the ask concrete: name **the exact task** and **the exact person** ("could you pass the goodie bags over to Jessica?"), never "pick one thing" or "someone". Prefer handing back work that sits in someone else's area.
 - Give an easy way to say yes **and** an easy way to say "not now" ("or tell me a day that works", "shout if you're full").
 - Never put analysis in the message: no percentages, message counts, "after hours", role-doc quotes, or "you said X on 4 Nov". Those are for the lead only.
 - No blame words: missed, failed, again, always, never, "as I said". No CC-the-boss energy.

@@ -75,8 +75,9 @@ def test_messages_are_drafts_and_name_a_helper(tmp_path):
     msgs = sec(report, "## Messages you can send", "## What people said")
     assert "nothing has been sent" in report
     assert "To Hana Yusof (lighten the load)" in msgs
-    assert "pass it to Ahmad" in msgs  # top proven helper named in the draft
+    assert "Could you pass the procurement casing issue over to Ahmad?" in msgs  # a real item, to the top proven helper
     assert "To Ahmad Zulkifli (heads-up)" in msgs
+    assert "pick one thing" not in msgs
     assert "eat into your evening" in msgs  # the boundary, said kindly
 
 def test_messages_never_quote_stats_or_blame(tmp_path):

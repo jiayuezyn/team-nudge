@@ -50,8 +50,15 @@ def test_one_friendly_follow_up_per_person(tmp_path):
     msgs = section(run(tmp_path), "## Messages you can send", "## What people said")
     assert msgs.count("To Arun Kumar (friendly follow-up)") == 1
     assert "circling back on the registration form and the run sheet" in msgs
-    assert "Hi Wei Jie," in msgs and "Hi Wei," not in msgs  # three-word Chinese name: given name, not 'Wei'
+    assert "Hi Wei," not in msgs  # three-word Chinese name: never shortened to 'Wei'
     assert "Hi Jessica, no problem at all" in msgs
+
+def test_handoff_names_the_thing_and_the_person(tmp_path):
+    msgs = section(run(tmp_path), "## Messages you can send", "## What people said")
+    # Siti took on the goodie bags; the roles doc puts merchandise under procurement (Jessica)
+    assert "Could you pass the goodie bags over to Jessica? It's usually Jessica's area anyway." in msgs
+    assert "Hi Jessica, Siti will pass you the goodie bags" in msgs
+    assert "pick one thing" not in msgs and "one item" not in msgs
 
 def test_drafts_are_data_driven_and_me_is_not_scored(tmp_path):
     report = run(tmp_path)

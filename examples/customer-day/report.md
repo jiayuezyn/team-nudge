@@ -14,12 +14,12 @@
 Each message thanks the person for something real, asks for one small thing, and makes it easy to say yes or suggest another time. Change the words so they sound like you. Don't paste numbers from this report into a message — they're for you, not for them.
 
 **To Siti Aminah (lighten the load):**
-> Hi Siti, thank you for everything you've picked up lately — a lot went smoothly because of you. I don't want it all sitting on your plate, though. Could you pick one thing you're holding and pass it to Wei Jie? A short note on where it stands is plenty — I'll let Wei Jie know it's coming. Tomorrow by 5pm would be great, but tell me if another time works better.
+> Hi Siti, thank you for everything you've picked up lately — a lot went smoothly because of you. I don't want it all sitting on your plate, though. Could you pass the goodie bags over to Jessica? It's usually Jessica's area anyway. A short note on where it stands is plenty — I'll let Jessica know it's coming. Tomorrow by 5pm would be great, but tell me if another time works better.
 > 
 > And going forward: if something is going to eat into your evening, just tell me that day. That's exactly what I want to hear about, and it's never a bother.
 
-**To Wei Jie Tan (heads-up):**
-> Hi Wei Jie, Siti will pass you one item with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!
+**To Jessica Ong (heads-up):**
+> Hi Jessica, Siti will pass you the goodie bags with a short note on where it stands. Could you take it from there? Shout if you're already full and we'll find another way. Thank you!
 
 **To Arun Kumar (friendly follow-up):**
 > Hi Arun, just circling back on the registration form and the run sheet. No need for the full answer yet — a quick reply with either the answer or a day that works for you is perfect. Could you let me know by tomorrow 12pm? Thanks!
