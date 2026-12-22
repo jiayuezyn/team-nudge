@@ -1,45 +1,68 @@
 # team-nudge
 
-**Clear asks and autonomy levels** for getting work done through a team. A lead (often a peer without the title) spends more time deciding *who* should take a task and *how to ask* than doing the work. This skill reads the evidence already in your chat exports and documents, builds a short profile per person, and proposes assignments with ready-to-send asks. **You decide and send; it only suggests.**
+**Know who to ask, and how to ask so it gets done.**
 
-## Install
+If you lead a team, or you're the person everyone comes to without the title, you know the real work isn't the task. It's figuring out who should take it, how to phrase the ask so it doesn't come back half-done, and when to follow up without sounding like a nag.
+
+team-nudge reads the chats and documents you already have, and helps with exactly that. It suggests who fits each task and drafts a clear message for each person. **You decide, and you send.** It never messages anyone.
+
+## Why I built this
+
+I spent more of my week on "who should do this, and how do I say it" than on doing the work. The answers were already sitting in old chat threads: who replies fast, who quietly delivers, who says yes and then goes silent, who is already carrying too much. I just couldn't read three months of messages every time I needed to hand something over.
+
+I also learned that a vague ask is the most expensive kind. "Can you look into this?" gets you a question back two days later. "Here's the task, here's what done looks like, by Thursday, reply in this thread" gets you a result. This skill writes the second kind for you.
+
+## What it does
+
+1. **Reads your evidence.** WhatsApp exports, Slack exports, chat CSVs, plus job descriptions, SOPs and handover notes (PDF, Word, text).
+2. **Builds a short work profile per person.** What they're supposed to do vs what they actually do, whether they follow through, how loaded they are. Every point links back to a real dated message. No evidence, no claim.
+3. **Suggests who takes what.** An owner and a backup for each task, with the reason. It warns you before you put an overloaded person on something critical.
+4. **Drafts the asks.** One message per person in a simple shape: **Task / Output / By when / Done means / Where to reply.**
+
+### The trust ladder
+
+People get more freedom as they earn it:
+
+1. Do exactly as told
+2. Tell me before you do it
+3. Do it, tell me after
+4. Only tell me if something goes wrong
+5. It's yours
+
+Two clean weeks moves someone up a step. A slip moves them down one. The drafted message matches each person's step.
+
+### What it will never do
+
+- Judge personality, health, family, religion, race, age, gender or politics. **Work behaviour only.**
+- Rank people or label anyone a "low performer".
+- Pretend chats are the whole story. Every report says what the data can't see.
+- Send anything. You stay in charge.
+
+Everything stays on your machine in `~/.team-nudge/`. Add `--mask` and names become P1, P2, P3 everywhere.
+
+## How to use
+
+**Install** (Claude Code or pi):
 
 ```sh
-# Claude Code / pi
 cp -R skills/team-nudge ~/.claude/skills/
 ```
 
 Other agents: paste `skills/team-nudge/SKILL.md` into your agent's rules.
 
-## What it does
+**Then ask your agent:** "Use team-nudge on these chat exports and tell me who should take these 4 tasks." Point it at your files.
 
-1. **Ingest** — WhatsApp `.txt` exports, Slack export folders, chat CSVs, plus job descriptions / SOPs / handover docs (`.pdf`, `.docx`, `.txt`, `.md`) → one normalised `messages.jsonl` + per-person work-pattern stats.
-   ```sh
-   python3 scripts/ingest.py <files or folders> [--out DIR] [--mask] [--alias "Full Name=Short"]
-   ```
-2. **Profile** — official scope vs actual scope, follow-through (commitments → confirmed deliveries, both ways), working style, load, autonomy level (1–5 ladder), best-fit task types. Every claim cites a dated message or a document line.
-3. **Suggest** — assignment table with owner, backup, fit reason, autonomy level, risk + mitigation. Nobody overloaded lands on your critical path silently.
-4. **Draft the asks** — one message per person: **Task / Output / By / Done means / Where**, with the autonomy line that matches their level. You send them.
-
-## The autonomy ladder
-
-1. do exactly as told → 2. tell me before → 3. do it, tell me after → 4. tell me only on exceptions → 5. own it. Move up after two clean weeks; step back one level after a slip. **Standing orders** ("when X happens, do Y, don't ask") move people up — start them in safe zones (drafts, undoable actions).
-
-## Boundaries (enforced every run)
-
-- **Work behaviour only** — delivery, response times, task types. Never personality, health, family, religion, race, age, gender, politics.
-- **Evidence or nothing** — no citation → the claim is dropped or marked "guess".
-- **One-sided data** — chats show what was written, not what happened offline. Say so in every report.
-- **Suggestions, not verdicts** — no rankings, no "low performer" labels.
-- **Private** — outputs stay in `~/.team-nudge/`. `--mask` replaces names with P1..Pn everywhere (messages, stats, mask-map).
-
-## Tests
+Or run the reader yourself:
 
 ```sh
-python3 -m pytest tests/ -q     # 5 tests on generated WhatsApp / Slack / CSV fixtures
+python3 scripts/ingest.py <files or folders> --mask
 ```
 
-All fixture people are fictional. `fixtures/make_fixtures.sh` regenerates them.
+**Tests** (all fixture people are made up):
+
+```sh
+python3 -m pytest tests/ -q
+```
 
 ## License
 
