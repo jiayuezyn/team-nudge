@@ -1,3 +1,12 @@
+# Scenario corpora (all fictional)
+
+| Corpus | What it is | Regenerate |
+|---|---|---|
+| `events-team/` | **Everyday team.** 8 people plan a Customer Day over 3 weeks (Slack + WhatsApp + roles doc, 67 messages). Polite declines with reasons, "I think that's under X?", "let me check and get back", a manager who says "sort it out among yourselves", and one quiet person who absorbs everything at night. Nobody is rude. This is what most real teams look like. Tests: `tests/test_events_team.py`. Example output: `examples/customer-day/`. | `python3 make_events_team.py` |
+| `ops-team/` | **Stress test.** A messy 4-week vendor migration with 8 exaggerated personas (below). Checks that sarcasm stays noise and the silent absorber still surfaces. | `sh make_scenario_fixtures.sh` |
+
+---
+
 # Scenario corpus — the "ops team" (fictional)
 
 `sh make_scenario_fixtures.sh` generates a 4-week vendor-migration project with

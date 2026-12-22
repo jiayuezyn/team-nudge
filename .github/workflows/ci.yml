@@ -10,6 +10,7 @@ jobs:
       - run: pip install pytest
       - run: sh fixtures/make_fixtures.sh
       - run: sh fixtures/scenarios/make_scenario_fixtures.sh
+      - run: python3 fixtures/scenarios/make_events_team.py && git diff --exit-code fixtures/scenarios/events-team
       - run: python3 -m pytest tests/ -q
       - name: no leaks
         run: "! git grep -nIiE 'ytl|frogasia|omnidot|annohub|bingka|jiayue\\.tan@|/Users/' -- ':!.github'"

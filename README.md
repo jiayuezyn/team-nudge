@@ -40,6 +40,30 @@ Two clean weeks moves someone up a step. A slip moves them down one. The drafted
 
 Everything stays on your machine in `~/.team-nudge/`. Add `--mask` and names become P1, P2, P3 everywhere.
 
+## See an example
+
+A fictional office team planning a Customer Day: 8 people, 67 messages across Slack and WhatsApp, and a roles doc. Nobody is rude. The friction is the everyday kind: "quite packed this week", "I think that's under marketing?", "let me check and get back", and one person quietly doing everything at night.
+
+![example response](docs/screenshots/example-response.png)
+
+- [What team-nudge answers in chat](examples/customer-day/agent-response.md): what stood out, suggested owners, drafted messages
+- [The generated report](examples/customer-day/report.md): pushback sorted into act-on vs talk-about, open "let me check" loops, overload flags
+- [The numbers](examples/customer-day/stats.md) and [who talks to whom](examples/customer-day/graph.md)
+
+![who talks to whom](docs/screenshots/example-graph.png)
+
+## Getting your messages in
+
+| Source | How |
+|---|---|
+| **Slack, if you're a workspace admin** | Workspace settings → Import/Export Data → Export. Free and Pro plans export public channels only. Unzip it and point team-nudge at the folder. |
+| **Slack, if you're not an admin** | Ask an admin for a one-channel export. Or copy the messages into a CSV (`time,person,text`, one row per message). Slack's own copy-paste layout is not read directly. |
+| **WhatsApp** | In the group: ⋮ → More → Export chat → Without media. Gives a `.txt`. |
+| **Anything else** | A CSV with `time,person,text` columns. |
+| **Role docs** | Job descriptions, SOPs, handover notes as `.pdf`, `.docx`, `.txt` or `.md`. They let it check "I think that's under X?" against who actually owns X. |
+
+Keep the export on your own machine. Add `--mask` to replace every name with P1, P2… before anything else reads it.
+
 ## How to use
 
 **Install** (Claude Code or pi):
@@ -52,11 +76,14 @@ Other agents: paste `skills/team-nudge/SKILL.md` into your agent's rules.
 
 **Then ask your agent:** "Use team-nudge on these chat exports and tell me who should take these 4 tasks." Point it at your files.
 
-Or run the reader yourself:
+Or run the two scripts yourself:
 
 ```sh
-python3 scripts/ingest.py <files or folders> --mask
+python3 scripts/ingest.py <files or folders> --out run/          # add --mask to hide names
+python3 scripts/analyze.py run/messages.jsonl --docs run/docs --out run/ --me "Your Name"
 ```
+
+`--me` keeps you out of the scoring: you're the one asking, not one of the people being read.
 
 **Tests** (all fixture people are made up):
 

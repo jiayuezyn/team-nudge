@@ -1,0 +1,282 @@
+[
+ {
+  "ts": "1793591880.000000",
+  "user": "U1",
+  "text": "Task list: venue contract, catering, registration form, AV setup, goodie bags, budget sign-off, guest list. Can each of you pick one by tomorrow?"
+ },
+ {
+  "ts": "1793592600.000000",
+  "user": "U6",
+  "text": "Noted, I can do the guest list."
+ },
+ {
+  "ts": "1793593800.000000",
+  "user": "U7",
+  "text": "Can take AV, but after the Q4 report is out next week ya."
+ },
+ {
+  "ts": "1793599500.000000",
+  "user": "U5",
+  "text": "Let me check with my team on the registration form and get back to you."
+ },
+ {
+  "ts": "1793605200.000000",
+  "user": "U3",
+  "text": "This week quite packed with the warehouse audit, can someone else take catering? I can help from next Monday."
+ },
+ {
+  "ts": "1793606520.000000",
+  "user": "U4",
+  "text": "For the venue contract, I think that's more under marketing side? Usually they handle events."
+ },
+ {
+  "ts": "1793607600.000000",
+  "user": "U5",
+  "text": "Hmm not really ours, we only do the posters and social media."
+ },
+ {
+  "ts": "1793609100.000000",
+  "user": "U1",
+  "text": "Daniel, who should own the venue contract?"
+ },
+ {
+  "ts": "1793673000.000000",
+  "user": "U2",
+  "text": "Can you guys sort it out among yourselves? I trust the team."
+ },
+ {
+  "ts": "1793674320.000000",
+  "user": "U8",
+  "text": "Before anyone signs the venue, the deposit is RM2,000 and non-refundable after 6 Nov, so we need the date confirmed in writing by Thursday."
+ },
+ {
+  "ts": "1793675700.000000",
+  "user": "U1",
+  "text": "Thanks Nurul, noted. Jessica, could you take the venue contract since it's a vendor contract?"
+ },
+ {
+  "ts": "1793684400.000000",
+  "user": "U4",
+  "text": "Can, but I'm not familiar with the event side leh. Maybe Siti can help with the details?"
+ },
+ {
+  "ts": "1793685300.000000",
+  "user": "U6",
+  "text": "Ok no problem, I'll help Jessica with the venue details."
+ },
+ {
+  "ts": "1793755800.000000",
+  "user": "U1",
+  "text": "Arun, any update on the registration form?"
+ },
+ {
+  "ts": "1793762400.000000",
+  "user": "U5",
+  "text": "Still checking, will update you by tomorrow."
+ },
+ {
+  "ts": "1793776200.000000",
+  "user": "U7",
+  "text": "I thought Arun was handling the registration form together with the AV checklist?"
+ },
+ {
+  "ts": "1793777100.000000",
+  "user": "U5",
+  "text": "I'm only on the form design, the backend is IT right?"
+ },
+ {
+  "ts": "1793778000.000000",
+  "user": "U7",
+  "text": "Can, but after the Q4 report."
+ },
+ {
+  "ts": "1793840700.000000",
+  "user": "U8",
+  "text": "Reminder: venue date must be confirmed in writing by tomorrow 12pm or the RM2,000 deposit is at risk."
+ },
+ {
+  "ts": "1793846400.000000",
+  "user": "U4",
+  "text": "Waiting for Daniel's go-ahead before I sign."
+ },
+ {
+  "ts": "1793872200.000000",
+  "user": "U2",
+  "text": "Ok go ahead."
+ },
+ {
+  "ts": "1793873100.000000",
+  "user": "U4",
+  "text": "Signed and sent the venue contract. Deposit paid."
+ },
+ {
+  "ts": "1793873400.000000",
+  "user": "U8",
+  "text": "Thanks Jessica, received the invoice."
+ },
+ {
+  "ts": "1793925900.000000",
+  "user": "U3",
+  "text": "Audit done. I can take catering now. Will get 3 quotes by Tuesday."
+ },
+ {
+  "ts": "1793928600.000000",
+  "user": "U1",
+  "text": "Thanks Farid! Siti, you've been covering a lot, are you ok with guest list and the form?"
+ },
+ {
+  "ts": "1793929800.000000",
+  "user": "U6",
+  "text": "Ok no problem, can manage."
+ },
+ {
+  "ts": "1794190500.000000",
+  "user": "U5",
+  "text": "Let me check on the poster timeline and get back to you."
+ },
+ {
+  "ts": "1794204000.000000",
+  "user": "U3",
+  "text": "Sent 3 catering quotes to Nurul. Cheapest is RM38 per pax, halal certified."
+ },
+ {
+  "ts": "1794209400.000000",
+  "user": "U8",
+  "text": "Catering at RM38 x 200 pax is within budget. Approved from finance side."
+ },
+ {
+  "ts": "1794273600.000000",
+  "user": "U1",
+  "text": "Goodie bags: who can take this one?"
+ },
+ {
+  "ts": "1794279600.000000",
+  "user": "U4",
+  "text": "I think goodie bags should be under marketing since it's branding?"
+ },
+ {
+  "ts": "1794281400.000000",
+  "user": "U5",
+  "text": "We can design the sticker but sourcing is procurement right?"
+ },
+ {
+  "ts": "1794283800.000000",
+  "user": "U8",
+  "text": "Goodie bag quote came in at RM28 each, so 200 bags is RM800 over the budget line. Need Daniel's approval first before anyone orders."
+ },
+ {
+  "ts": "1794299400.000000",
+  "user": "U1",
+  "text": "Daniel, can you approve the extra RM800 for goodie bags, or should we cut the quantity?"
+ },
+ {
+  "ts": "1794447600.000000",
+  "user": "U2",
+  "text": "Let's discuss goodie bags in Monday meeting."
+ },
+ {
+  "ts": "1794449100.000000",
+  "user": "U8",
+  "text": "Siti's RM22 quote is within budget, so no extra approval needed. Ok to order from finance side."
+ },
+ {
+  "ts": "1794450000.000000",
+  "user": "U1",
+  "text": "Great, Siti can you place the order?"
+ },
+ {
+  "ts": "1794450300.000000",
+  "user": "U6",
+  "text": "Noted, ordering today."
+ },
+ {
+  "ts": "1794538800.000000",
+  "user": "U7",
+  "text": "Q4 report is out. Starting AV checklist now."
+ },
+ {
+  "ts": "1794559500.000000",
+  "user": "U7",
+  "text": "AV checklist done: 2 mics, projector, backup laptop. Venue tech check on 20 Nov 3pm."
+ },
+ {
+  "ts": "1794560400.000000",
+  "user": "U1",
+  "text": "Arun, posters? Event is next Saturday."
+ },
+ {
+  "ts": "1794562800.000000",
+  "user": "U5",
+  "text": "Sorry, was tied up with the product launch. Will check and revert tomorrow."
+ },
+ {
+  "ts": "1794644400.000000",
+  "user": "U5",
+  "text": "Posters done and shared in the drive. Social media post scheduled for Monday."
+ },
+ {
+  "ts": "1794792600.000000",
+  "user": "U2",
+  "text": "Good progress everyone. Anything blocked?"
+ },
+ {
+  "ts": "1794793500.000000",
+  "user": "U3",
+  "text": "Catering confirmed. Need someone to receive the delivery at 8am on the day, I'm driving the stock van that morning."
+ },
+ {
+  "ts": "1794795000.000000",
+  "user": "U6",
+  "text": "I can receive the catering."
+ },
+ {
+  "ts": "1794796200.000000",
+  "user": "U1",
+  "text": "Siti, you're already on registration desk at 8am. Anyone else can receive catering?"
+ },
+ {
+  "ts": "1794798900.000000",
+  "user": "U4",
+  "text": "I'm not sure I can make it that early, maybe Wei Jie?"
+ },
+ {
+  "ts": "1794800400.000000",
+  "user": "U7",
+  "text": "I'll be at the venue from 7:30 for AV, can receive catering also."
+ },
+ {
+  "ts": "1794982800.000000",
+  "user": "U6",
+  "text": "Goodie bags arrived, packed 200. Done."
+ },
+ {
+  "ts": "1795053600.000000",
+  "user": "U1",
+  "text": "Run sheet for Saturday is in the tracker. Please read your part and reply ok."
+ },
+ {
+  "ts": "1795053900.000000",
+  "user": "U3",
+  "text": "Ok, read."
+ },
+ {
+  "ts": "1795054800.000000",
+  "user": "U7",
+  "text": "Ok, read. AV ready."
+ },
+ {
+  "ts": "1795059000.000000",
+  "user": "U4",
+  "text": "Ok."
+ },
+ {
+  "ts": "1795071600.000000",
+  "user": "U5",
+  "text": "Let me check the run sheet tonight and get back."
+ },
+ {
+  "ts": "1795159800.000000",
+  "user": "U7",
+  "text": "Venue tech check done, all working."
+ }
+]

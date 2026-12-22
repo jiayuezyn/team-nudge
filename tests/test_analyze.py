@@ -28,7 +28,7 @@ def test_hana_is_flagged_overloaded(tmp_path):
 def test_hana_jd_gap_is_quoted(tmp_path):
     report, _ = ingest(tmp_path)
     assert "JD gap:" in report
-    assert "escalat" in report or "hand off" in report
+    assert "escalat" in report.lower() or "hand off" in report.lower()  # the real role-doc line, quoted
 
 def test_hana_pushback_is_valid_not_noise(tmp_path):
     report, _ = ingest(tmp_path)

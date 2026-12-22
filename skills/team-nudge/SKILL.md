@@ -63,11 +63,13 @@ Add the autonomy line that matches their level (e.g. level 3: "Do it and tell me
 
 ### 7. Analyse + report
 ```bash
-python3 scripts/analyze.py <run-dir>/messages.jsonl --stats <run-dir>/stats.md --docs <run-dir>/docs --out <run-dir>
+python3 scripts/analyze.py <run-dir>/messages.jsonl --stats <run-dir>/stats.md --docs <run-dir>/docs --out <run-dir> --me "<user's name in the chats>"
 ```
 Produces the relationship-node graph (`graph.md`, mermaid), the pushback table
-(**valid** — reason cited, act on it · **noise** — sarcasm, friction not verdict ·
-**validation loops** — a process gap, fix the template), **overload flags with the
+(**valid** — reason or constraint cited, act on it · **owner questions** — "I think that's
+under X?", checked against the role doc · **open loops** — "let me check" that never came
+back on the same topic · **decisions handed back** — needs a mandate · **validation loops** —
+a process gap, fix the template · **noise** — sarcasm only, friction not verdict), **overload flags with the
 JD gap quoted** from the docs, a **who-can-help matrix** ranked by proven
 follow-through, and **auto-nudge drafts** (Task / Output / By / Done means / Where).
 Then write `report.md` additions: assignment table, drafts, and a "Data limits" line.
